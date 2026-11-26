@@ -1,0 +1,1617 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>KAIBA CORPORATION | DUELIST NETWORK</title>
+
+        <!-- SETTING CSS -->
+        <link rel="stylesheet" href="assets/CSS/setting/reset.css" />
+        <link rel="stylesheet" href="assets/CSS/setting/variables.css" />
+        <link rel="stylesheet" href="assets/CSS/setting/font.css" />
+        <link rel="stylesheet" href="assets/CSS/setting/animation.css" />
+        <link rel="stylesheet" href="assets/CSS/setting/common.css" />
+        <link rel="stylesheet" href="assets/CSS/setting/modal.css" />
+
+        <!-- SECTION CSS -->
+        <link rel="stylesheet" href="assets/CSS/section/intro.css" />
+        <link rel="stylesheet" href="assets/CSS/section/header.css" />
+        <link rel="stylesheet" href="assets/CSS/section/auth.css" />
+        <link rel="stylesheet" href="assets/CSS/section/lobby.css" />
+        <link rel="stylesheet" href="assets/CSS/section/deck.css" />
+        <link rel="stylesheet" href="assets/CSS/section/archive.css" />
+        <link rel="stylesheet" href="assets/CSS/section/live.css" />
+        <link rel="stylesheet" href="assets/CSS/section/identity.css" />
+        <link rel="stylesheet" href="assets/CSS/section/footer.css" />
+        <link rel="stylesheet" href="assets/CSS/section/toast.css" />
+
+        <!-- FONT AWESOME -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        />
+
+        <!-- FAVICON -->
+        <link rel="icon" type="image/png" href="./assets/icon/네온 블루 KC 오로라 엠블럼.png" />
+    </head>
+
+    <body>
+        <!-- =========================
+        KC INTRO SCREEN
+    ========================= -->
+
+        <div id="intro-screen" class="intro-screen">
+            <!-- INTRO LOGO -->
+            <div class="intro-logo">
+                <span>KAIBA CORPORATION</span>
+                <h1>KC</h1>
+                <p>DUELIST NETWORK</p>
+            </div>
+
+            <!-- INTRO CARD -->
+            <div class="intro-card">
+                <div class="intro-card-inner">
+                    <!-- CARD FRONT -->
+                    <div class="intro-card-front">
+                        <img
+                            id="intro-card-image"
+                            src="assets/img/cards/dark-magician.jpg"
+                            alt="Dark Magician"
+                        />
+                    </div>
+
+                    <!-- CARD BACK -->
+                    <div class="intro-card-back">
+                        <img src="assets/img/cards/card-back.jpg" alt="Yu-Gi-Oh Card Back" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOADING -->
+            <div class="intro-loading-area">
+                <div class="intro-loading-label">
+                    <span class="loading-title">NOW LOADING...</span>
+                    <span class="loading-percent" id="intro-loading-percent">0%</span>
+                </div>
+
+                <div class="intro-loading">
+                    <span id="intro-loading-bar"></span>
+                </div>
+
+                <p class="intro-loading-status">LOADING...</p>
+            </div>
+        </div>
+        <!-- INTRO SCREEN END -->
+
+        <!-- =========================
+        KC MAIN SCREEN
+    ========================= -->
+        <div id="main-screen" class="main-screen">
+            <header class="header">
+                <a href="#" class="logo" data-page="lobby">
+                    <span class="logo-symbol">KC</span>
+                    <span class="logo-text">
+                        <strong>KAIBA CORPORATION</strong>
+                        <small>DUELIST NETWORK</small>
+                    </span>
+                </a>
+
+                <div class="header-status" id="kc-network-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text" data-i18n="networkOnline"> KC NETWORK ONLINE </span>
+                </div>
+
+                <!-- LANGUAGE SWITCH -->
+                <div class="language-switch">
+                    <button type="button" class="language-button" data-language="en">EN</button>
+
+                    <span class="language-divider">/</span>
+
+                    <button type="button" class="language-button" data-language="ko">KR</button>
+                </div>
+
+                <div class="header-user" id="header-user">
+                    <!-- 로그인 전 -->
+                    <button id="header-auth-button" class="header-auth-button" type="button">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span data-i18n="login">LOGIN</span>
+                    </button>
+
+                    <!-- 사용자 메뉴 -->
+                    <div id="header-account-menu" class="header-account-menu">
+                        <button type="button" data-page="identity">
+                            <i class="fa-solid fa-id-card"></i>
+                            <span data-i18n="duelistIdentity">DUELIST IDENTITY</span>
+                        </button>
+
+                        <button type="button" data-page="deck">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span data-i18n="myDecks">MY DECKS</span>
+                        </button>
+
+                        <div class="account-menu-divider"></div>
+
+                        <button type="button" id="header-logout-button">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span data-i18n="logout">LOGOUT</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main id="app">
+                <!-- =====================================
+            01. MAIN LOBBY
+        ====================================== -->
+                <section id="page-lobby" class="page active">
+                    <div class="lobby-background">
+                        <div class="background-grid"></div>
+                        <div class="background-glow"></div>
+                    </div>
+
+                    <div class="lobby-content">
+                        <div class="lobby-top">
+                            <div class="lobby-label">
+                                <span class="line"></span>
+                                <span data-i18n="lobbySystem">KC DUELIST SYSTEM</span>
+                            </div>
+
+                            <div class="system-time">
+                                <span data-i18n="networkStatusLabel">NETWORK STATUS</span>
+                                <strong id="kc-detail-network-status" data-i18n="connected">
+                                    CONNECTED
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="lobby-hero">
+                            <div class="hero-copy">
+                                <p class="hero-eyebrow" data-i18n="welcome">
+                                    WELCOME TO KAIBA CORPORATION
+                                </p>
+
+                                <h1>
+                                    <span class="hero-title-normal" data-i18n="heroTitleLine1"
+                                        >THE NEXT</span
+                                    ><br />
+                                    <span class="hero-title-accent" data-i18n="heroTitleLine2"
+                                        >GENERATION</span
+                                    ><br />
+                                    <span class="hero-title-normal" data-i18n="heroTitleLine3"
+                                        >OF DUELISTS.</span
+                                    >
+                                </h1>
+
+                                <p class="hero-description">
+                                    <span data-i18n="heroDescriptionLine1"
+                                        >Your deck. Your identity. Your legacy.</span
+                                    ><br />
+                                    <span data-i18n="heroDescriptionLine2"
+                                        >Welcome to the Duelist Network.</span
+                                    >
+                                </p>
+
+                                <div class="hero-bottom">
+                                    <span data-i18n="established">EST. KAIBA CORPORATION</span>
+                                    <span data-i18n="networkNumber">DUELIST NETWORK / 01</span>
+                                </div>
+                            </div>
+
+                            <div class="hero-visual">
+                                <div class="hero-ring ring-1"></div>
+                                <div class="hero-ring ring-2"></div>
+                                <div class="hero-ring ring-3"></div>
+
+                                <div class="hero-core">
+                                    <span>KC</span>
+                                </div>
+
+                                <div class="visual-caption">
+                                    <span data-i18n="centralSystem">KC CENTRAL SYSTEM</span>
+                                    <small data-i18n="identityVerified">IDENTITY VERIFIED</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MAIN MENU -->
+
+                        <div class="lobby-menu">
+                            <!-- DECK -->
+                            <button class="menu-card" data-page="deck">
+                                <div class="card-name-plate">
+                                    <span data-i18n="deckPlateDesc">
+                                        Search cards, build your deck, and submit it for KC
+                                        verification.
+                                    </span>
+                                </div>
+                                <div class="menu-number">01</div>
+                                <div class="menu-icon">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+                                <div class="menu-info">
+                                    <h2 data-i18n="menuDeck">DUELIST DECK</h2>
+                                    <div class="menu-description">
+                                        <p class="menu-summary" data-i18n="menuDeckDesc">
+                                            Register your deck
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="menu-arrow">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div>
+                            </button>
+
+                            <!-- ARCHIVE -->
+                            <button class="menu-card" data-page="archive">
+                                <div class="card-name-plate">
+                                    <span data-i18n="archivePlateDesc">
+                                        Create, save, and explore custom duel scenarios.
+                                    </span>
+                                </div>
+                                <div class="menu-number">02</div>
+                                <div class="menu-icon">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </div>
+                                <div class="menu-info">
+                                    <h2 data-i18n="menuArchive">DUELIST ARCHIVE</h2>
+                                    <div class="menu-description">
+                                        <p class="menu-summary" data-i18n="menuArchiveDesc">
+                                            Create your own scenario
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="menu-arrow">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div>
+                            </button>
+
+                            <!-- KC LIVE -->
+                            <button class="menu-card" data-page="live">
+                                <div class="card-name-plate">
+                                    <span data-i18n="livePlateDesc">
+                                        Explore the Duelist Network's parody feed.
+                                    </span>
+                                </div>
+                                <div class="menu-number">03</div>
+                                <div class="menu-icon">
+                                    <i class="fa-solid fa-tower-broadcast"></i>
+                                </div>
+                                <div class="menu-info">
+                                    <h2 data-i18n="menuLive">KC LIVE</h2>
+                                    <div class="menu-description">
+                                        <p class="menu-summary" data-i18n="menuLiveDesc">
+                                            Enter the live network
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="menu-arrow">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div>
+                            </button>
+
+                            <!-- IDENTITY -->
+                            <button class="menu-card" data-page="identity">
+                                <div class="card-name-plate">
+                                    <span data-i18n="identityPlateDesc">
+                                        View and manage your Duelist profile.
+                                    </span>
+                                </div>
+                                <div class="menu-number">04</div>
+                                <div class="menu-icon">
+                                    <i class="fa-solid fa-id-card"></i>
+                                </div>
+                                <div class="menu-info">
+                                    <h2 data-i18n="menuIdentity">DUELIST ID</h2>
+                                    <div class="menu-description">
+                                        <p class="menu-summary" data-i18n="menuIdentityDesc">
+                                            Manage your identity
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="menu-arrow">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div>
+                            </button>
+                        </div>
+
+                        <footer class="lobby-footer">
+                            <span>© KAIBA CORPORATION</span>
+                            <span>ALL DUELISTS ARE SUBJECT TO KC REGULATIONS.</span>
+                            <span>VERSION 1.0.0</span>
+                        </footer>
+                    </div>
+                </section>
+
+                <!-- =====================================
+    02. DECK REGISTRATION
+====================================== -->
+                <section id="page-deck" class="page">
+                    <div class="page-container">
+                        <div class="page-heading">
+                            <button class="back-button" data-page="lobby">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span data-i18n="returnLobby">RETURN TO LOBBY</span>
+                            </button>
+
+                            <span class="section-label" data-i18n="deckSectionLabel">
+                                DUELIST SYSTEM / 01
+                            </span>
+
+                            <h1>
+                                <span data-i18n="deckTitle">DECK</span>
+                                <span data-i18n="deckTitleAccent">REGISTRATION</span>
+                            </h1>
+
+                            <p data-i18n="deckDescription">
+                                Submit your deck for Kaiba Corporation verification.
+                            </p>
+                        </div>
+
+                        <!-- DECK NAVIGATION -->
+                        <div class="deck-navigation">
+                            <button
+                                type="button"
+                                class="deck-navigation-tab active"
+                                data-deck-view="builder"
+                            >
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>DECK BUILDER</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="deck-navigation-tab"
+                                data-deck-view="vault"
+                            >
+                                <i class="fa-solid fa-vault"></i>
+                                <span>DECK VAULT</span>
+                            </button>
+                        </div>
+
+                        <!-- DECK BUILDER VIEW -->
+                        <div id="deck-builder-view" class="deck-view active">
+                            <div class="deck-layout">
+                                <!-- CARD SEARCH -->
+                                <div class="deck-search-panel">
+                                    <div class="panel-heading">
+                                        <h2 data-i18n="deckSearch">CARD DATABASE</h2>
+                                        <span>YGOPRODECK API</span>
+                                    </div>
+
+                                    <form id="card-search-form" class="card-search-form">
+                                        <input
+                                            type="search"
+                                            id="card-search-input"
+                                            data-i18n-placeholder="deckSearchPlaceholder"
+                                            placeholder="Search card name..."
+                                            autocomplete="off"
+                                        />
+
+                                        <button
+                                            type="submit"
+                                            aria-label="Search cards"
+                                            data-i18n-aria-label="searchCards"
+                                        >
+                                            <i class="fa-solid fa-magnifying-glass"></i>
+                                        </button>
+                                    </form>
+
+                                    <div class="search-filter">
+                                        <span data-i18n="deckSearchHint">SEARCH RESULT</span>
+                                        <span id="search-result-count">0 CARDS</span>
+                                    </div>
+
+                                    <div id="card-search-results" class="card-search-results">
+                                        <div class="empty-state">
+                                            <i class="fa-solid fa-magnifying-glass"></i>
+                                            <p data-i18n="searchToBegin">Search cards to begin.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- DECK BUILDER -->
+                                <div class="deck-builder-panel">
+                                    <div class="panel-heading">
+                                        <h2 data-i18n="myDecks">MY DECK</h2>
+                                        <span data-i18n="deckBuilder">DECK BUILDER</span>
+                                    </div>
+
+                                    <div class="deck-format">
+                                        <label for="deck-format-select" data-i18n="deckFormat">
+                                            DUEL FORMAT
+                                        </label>
+
+                                        <select id="deck-format-select">
+                                            <option value="master" data-i18n="masterDuel">
+                                                MASTER DUEL
+                                            </option>
+                                            <option value="duel-links" data-i18n="duelLinks">
+                                                DUEL LINKS
+                                            </option>
+                                            <option value="ocg" data-i18n="ocg">OCG</option>
+                                            <option value="tcg" data-i18n="tcg">TCG</option>
+                                            <option value="custom" data-i18n="customFormat">
+                                                CUSTOM
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="deck-counter">
+                                        <div class="counter-box">
+                                            <span data-i18n="mainDeck">MAIN DECK</span>
+                                            <strong id="main-deck-count">0</strong>
+                                            <small data-i18n="mainDeckRange">40 - 60 CARDS</small>
+                                        </div>
+
+                                        <div class="counter-box">
+                                            <span data-i18n="extraDeck">EXTRA DECK</span>
+                                            <strong id="extra-deck-count">0</strong>
+                                            <small data-i18n="extraDeckRange">0 - 15 CARDS</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="deck-tabs">
+                                        <button
+                                            type="button"
+                                            class="deck-tab active"
+                                            data-deck-tab="main"
+                                            data-i18n="mainDeck"
+                                        >
+                                            MAIN DECK
+                                        </button>
+
+                                        <button
+                                            class="deck-tab"
+                                            data-deck-tab="extra"
+                                            data-i18n="extraDeck"
+                                        >
+                                            EXTRA DECK
+                                        </button>
+                                    </div>
+
+                                    <div id="my-deck-list" class="my-deck-list">
+                                        <div class="empty-state">
+                                            <i class="fa-solid fa-layer-group"></i>
+                                            <p data-i18n="deckEmpty">Your deck is empty.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="deck-actions">
+                                        <button
+                                            id="clear-deck-button"
+                                            class="secondary-button"
+                                            data-i18n="clearDeck"
+                                        >
+                                            CLEAR DECK
+                                        </button>
+
+                                        <button id="submit-deck-button" class="primary-button">
+                                            <span data-i18n="submitForReview"
+                                                >SUBMIT FOR REVIEW</span
+                                            >
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+
+                                    <p class="deck-id-notice">
+                                        <i class="fa-solid fa-id-card"></i>
+                                        <span data-i18n="deckIdNotice">
+                                            Complete your deck submission and receive your
+                                        </span>
+                                        <strong>DUELIST ID</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- DECK BUILDER VIEW END -->
+
+                        <!-- =====================================
+    DECK VAULT VIEW
+====================================== -->
+                        <div id="deck-vault-view" class="deck-view">
+                            <!-- VAULT HEADING -->
+                            <div class="vault-heading">
+                                <div>
+                                    <span class="section-label" data-i18n="vaultSectionLabel">
+                                        KC DUELIST SYSTEM / COLLECTION
+                                    </span>
+
+                                    <h2 data-i18n="deckVault">DECK VAULT</h2>
+
+                                    <p data-i18n="vaultDescription">
+                                        Manage and organize your saved dueling decks.
+                                    </p>
+                                </div>
+
+                                <button type="button" id="vault-create-deck" class="primary-button">
+                                    <i class="fa-solid fa-plus"></i>
+                                    CREATE NEW DECK
+                                </button>
+                            </div>
+
+                            <!-- COLLECTION SUMMARY -->
+                            <div class="vault-toolbar">
+                                <div>
+                                    <span>YOUR COLLECTION</span>
+                                    <strong id="vault-deck-count"> 0 DECKS </strong>
+                                </div>
+                            </div>
+
+                            <!-- DECK COLLECTION GRID -->
+                            <div id="deck-vault-grid" class="deck-vault-grid">
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-vault"></i>
+
+                                    <p data-i18n="vaultEmptyTitle">YOUR VAULT IS EMPTY</p>
+
+                                    <span data-i18n="vaultEmptyDescription">
+                                        Create your first deck to get started.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- DECK VAULT VIEW END -->
+                    </div>
+                </section>
+
+                <!-- =====================================
+    03. DUELIST ARCHIVE
+====================================== -->
+                <section id="page-archive" class="page">
+                    <div class="page-container">
+                        <div class="page-heading">
+                            <button class="back-button" data-page="lobby">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span data-i18n="returnLobby">RETURN TO LOBBY</span>
+                            </button>
+
+                            <span class="section-label" data-i18n="archiveSectionLabel">
+                                DUELIST SYSTEM / 02
+                            </span>
+
+                            <h1>
+                                <span data-i18n="archiveTitle">DUELIST</span>
+                                <span data-i18n="archiveTitleAccent">ARCHIVE</span>
+                            </h1>
+
+                            <p data-i18n="archiveDescription">
+                                Every Duelist has a story worth telling.
+                            </p>
+                        </div>
+
+                        <div class="archive-toolbar">
+                            <div class="archive-intro">
+                                <h2 data-i18n="communityStories">COMMUNITY STORIES</h2>
+                                <p data-i18n="exploreScenarios">
+                                    Explore scenarios created by Duelists.
+                                </p>
+                            </div>
+
+                            <button id="create-scenario-button" class="primary-button">
+                                <span data-i18n="createScenario">CREATE SCENARIO</span>
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+
+                        <!-- SCENARIO WRITE FORM -->
+                        <div id="scenario-editor" class="scenario-editor hidden">
+                            <div class="panel-heading">
+                                <h2 data-i18n="newScenario">NEW SCENARIO</h2>
+                                <span data-i18n="authoringSystem">AUTHORING SYSTEM</span>
+                            </div>
+
+                            <form id="scenario-form">
+                                <div class="form-group">
+                                    <label for="scenario-title" data-i18n="titleLabel">TITLE</label>
+                                    <input
+                                        type="text"
+                                        id="scenario-title"
+                                        maxlength="100"
+                                        placeholder="Enter scenario title"
+                                        data-i18n-placeholder="scenarioTitlePlaceholder"
+                                        required
+                                    />
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="scenario-character" data-i18n="characterLabel">
+                                        CHARACTER
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="scenario-character"
+                                        placeholder="Character name"
+                                        data-i18n-placeholder="characterPlaceholder"
+                                    />
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="scenario-content" data-i18n="scenarioLabel">
+                                        SCENARIO
+                                    </label>
+                                    <textarea
+                                        id="scenario-content"
+                                        rows="8"
+                                        placeholder="Write your story..."
+                                        data-i18n-placeholder="scenarioPlaceholder"
+                                        required
+                                    ></textarea>
+                                </div>
+
+                                <!-- CUSTOM CARD REGISTRATION -->
+                                <div class="custom-card-editor">
+                                    <div class="custom-card-heading">
+                                        <h3 data-i18n="customCardRegistration">
+                                            CUSTOM CARD REGISTRATION
+                                        </h3>
+                                        <span data-i18n="duelistCardSystem">
+                                            DUELIST CARD SYSTEM
+                                        </span>
+                                    </div>
+
+                                    <!-- CARD NAME -->
+                                    <div class="form-group">
+                                        <label for="custom-card-name" data-i18n="cardNameLabel">
+                                            CARD NAME
+                                        </label>
+                                        <input
+                                            type="text"
+                                            id="custom-card-name"
+                                            maxlength="100"
+                                            placeholder="Enter custom card name"
+                                            data-i18n-placeholder="customCardNamePlaceholder"
+                                        />
+                                    </div>
+
+                                    <!-- CARD TYPE -->
+                                    <div class="form-group">
+                                        <label for="custom-card-type" data-i18n="cardType">
+                                            CARD TYPE
+                                        </label>
+                                        <select id="custom-card-type">
+                                            <option value="" data-i18n="selectCardType">
+                                                SELECT CARD TYPE
+                                            </option>
+                                            <option value="monster" data-i18n="monster">
+                                                MONSTER
+                                            </option>
+                                            <option value="spell" data-i18n="spell">SPELL</option>
+                                            <option value="trap" data-i18n="trap">TRAP</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- MONSTER DETAILS -->
+                                    <div
+                                        id="custom-monster-fields"
+                                        class="custom-card-fields hidden"
+                                    >
+                                        <!-- ATTRIBUTE -->
+                                        <div class="form-group">
+                                            <label
+                                                for="custom-card-attribute"
+                                                data-i18n="attribute"
+                                            >
+                                                ATTRIBUTE
+                                            </label>
+                                            <select id="custom-card-attribute">
+                                                <option value="" data-i18n="selectAttribute">
+                                                    SELECT ATTRIBUTE
+                                                </option>
+                                                <option value="DARK" data-i18n="dark">DARK</option>
+                                                <option value="LIGHT" data-i18n="light">
+                                                    LIGHT
+                                                </option>
+                                                <option value="EARTH" data-i18n="earth">
+                                                    EARTH
+                                                </option>
+                                                <option value="WATER" data-i18n="water">
+                                                    WATER
+                                                </option>
+                                                <option value="FIRE" data-i18n="fire">FIRE</option>
+                                                <option value="WIND" data-i18n="wind">WIND</option>
+                                                <option value="DIVINE" data-i18n="divine">
+                                                    DIVINE
+                                                </option>
+                                            </select>
+                                        </div>
+
+                                        <!-- TYPE / RACE -->
+                                        <div class="form-group">
+                                            <label for="custom-card-race" data-i18n="typeRace">
+                                                TYPE / RACE
+                                            </label>
+                                            <input
+                                                type="text"
+                                                id="custom-card-race"
+                                                placeholder="Dragon / Warrior / Spellcaster..."
+                                                data-i18n-placeholder="cardRacePlaceholder"
+                                            />
+                                        </div>
+
+                                        <!-- MONSTER CATEGORY -->
+                                        <div class="form-group">
+                                            <label data-i18n="monsterCategory">
+                                                MONSTER CATEGORY
+                                            </label>
+
+                                            <div
+                                                id="custom-monster-category"
+                                                class="monster-category-options"
+                                            >
+                                                <!-- CARD CLASS -->
+                                                <div class="monster-category-group">
+                                                    <span data-i18n="cardClass"> CARD CLASS </span>
+
+                                                    <label>
+                                                        <input type="checkbox" value="normal" />
+                                                        <span data-i18n="normal">NORMAL</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="effect" />
+                                                        <span data-i18n="effect">EFFECT</span>
+                                                    </label>
+                                                </div>
+
+                                                <!-- SUMMON TYPE -->
+                                                <div class="monster-category-group">
+                                                    <span data-i18n="summonType">
+                                                        SUMMON TYPE
+                                                    </span>
+
+                                                    <label>
+                                                        <input type="checkbox" value="ritual" />
+                                                        <span data-i18n="ritual">RITUAL</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="fusion" />
+                                                        <span data-i18n="fusion">FUSION</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="synchro" />
+                                                        <span data-i18n="synchro">SYNCHRO</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="xyz" />
+                                                        <span data-i18n="xyz">XYZ</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="link" />
+                                                        <span data-i18n="link">LINK</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="pendulum" />
+                                                        <span data-i18n="pendulum">PENDULUM</span>
+                                                    </label>
+                                                </div>
+
+                                                <!-- SPECIAL TYPE -->
+                                                <div class="monster-category-group">
+                                                    <span data-i18n="specialType">
+                                                        SPECIAL TYPE
+                                                    </span>
+
+                                                    <label>
+                                                        <input type="checkbox" value="tuner" />
+                                                        <span data-i18n="tuner">TUNER</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="flip" />
+                                                        <span data-i18n="flip">FLIP</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="spirit" />
+                                                        <span data-i18n="spirit">SPIRIT</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="toon" />
+                                                        <span data-i18n="toon">TOON</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="union" />
+                                                        <span data-i18n="union">UNION</span>
+                                                    </label>
+
+                                                    <label>
+                                                        <input type="checkbox" value="gemini" />
+                                                        <span data-i18n="gemini">GEMINI</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- LEVEL / RANK / LINK -->
+                                        <div class="form-group">
+                                            <label
+                                                for="custom-card-level"
+                                                id="custom-card-level-label"
+                                                data-i18n="level"
+                                            >
+                                                LEVEL
+                                            </label>
+                                            <input
+                                                type="number"
+                                                id="custom-card-level"
+                                                min="1"
+                                                max="12"
+                                                placeholder="Enter level"
+                                                data-i18n-placeholder="levelPlaceholder"
+                                            />
+                                        </div>
+
+                                        <!-- ATK -->
+                                        <div class="form-group">
+                                            <label for="custom-card-atk" data-i18n="attack">
+                                                ATK
+                                            </label>
+                                            <input
+                                                type="number"
+                                                id="custom-card-atk"
+                                                min="0"
+                                                placeholder="0"
+                                            />
+                                        </div>
+
+                                        <!-- DEF -->
+                                        <div class="form-group">
+                                            <label for="custom-card-def" data-i18n="defense">
+                                                DEF
+                                            </label>
+                                            <input
+                                                type="number"
+                                                id="custom-card-def"
+                                                min="0"
+                                                placeholder="0"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <!-- SPELL DETAILS -->
+                                    <div id="custom-spell-fields" class="custom-card-fields hidden">
+                                        <div class="form-group">
+                                            <label for="custom-spell-type" data-i18n="spellType">
+                                                SPELL TYPE
+                                            </label>
+                                            <select id="custom-spell-type">
+                                                <option value="normal" data-i18n="normal">
+                                                    NORMAL
+                                                </option>
+                                                <option value="continuous" data-i18n="continuous">
+                                                    CONTINUOUS
+                                                </option>
+                                                <option value="equip" data-i18n="equip">
+                                                    EQUIP
+                                                </option>
+                                                <option value="quick-play" data-i18n="quickPlay">
+                                                    QUICK-PLAY
+                                                </option>
+                                                <option value="field" data-i18n="field">
+                                                    FIELD
+                                                </option>
+                                                <option value="ritual" data-i18n="ritual">
+                                                    RITUAL
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- TRAP DETAILS -->
+                                    <div id="custom-trap-fields" class="custom-card-fields hidden">
+                                        <div class="form-group">
+                                            <label for="custom-trap-type" data-i18n="trapType">
+                                                TRAP TYPE
+                                            </label>
+                                            <select id="custom-trap-type">
+                                                <option value="normal" data-i18n="normal">
+                                                    NORMAL
+                                                </option>
+                                                <option value="continuous" data-i18n="continuous">
+                                                    CONTINUOUS
+                                                </option>
+                                                <option value="counter" data-i18n="counter">
+                                                    COUNTER
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- CARD EFFECT -->
+                                    <div class="form-group">
+                                        <label
+                                            for="custom-card-effect"
+                                            data-i18n="cardEffectDescription"
+                                        >
+                                            CARD EFFECT / DESCRIPTION
+                                        </label>
+                                        <textarea
+                                            id="custom-card-effect"
+                                            rows="5"
+                                            placeholder="Write card effect or description..."
+                                            data-i18n-placeholder="cardEffectPlaceholder"
+                                        ></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- ADD CUSTOM CARD -->
+                                <div class="custom-card-actions">
+                                    <button
+                                        type="button"
+                                        id="add-custom-card-button"
+                                        class="secondary-button"
+                                    >
+                                        <i class="fa-solid fa-plus"></i>
+                                        <span data-i18n="addCardToScenario">
+                                            ADD CARD TO SCENARIO
+                                        </span>
+                                    </button>
+                                </div>
+
+                                <!-- REGISTERED CUSTOM CARDS -->
+                                <div id="custom-card-list" class="custom-card-list">
+                                    <div class="custom-card-empty" data-i18n="noCustomCards">
+                                        NO CUSTOM CARDS ADDED
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button
+                                        type="button"
+                                        id="cancel-scenario-button"
+                                        class="secondary-button"
+                                        data-i18n="cancel"
+                                    >
+                                        CANCEL
+                                    </button>
+
+                                    <button
+                                        type="submit"
+                                        class="primary-button"
+                                        data-i18n="publishScenario"
+                                    >
+                                        PUBLISH SCENARIO
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- SCENARIO LIST -->
+                        <div id="scenario-list" class="scenario-list">
+                            <!-- JS renders scenarios here -->
+                        </div>
+
+                        <!-- SCENARIO VIEWER -->
+                        <div id="scenario-viewer" class="scenario-viewer hidden">
+                            <div class="scenario-viewer-header">
+                                <button type="button" id="scenario-viewer-back" class="back-button">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                    <span data-i18n="backToArchive"> BACK TO ARCHIVE </span>
+                                </button>
+
+                                <span class="scenario-viewer-label" data-i18n="scenarioReadingMode">
+                                    SCENARIO / READING MODE
+                                </span>
+                            </div>
+
+                            <div class="scenario-viewer-content">
+                                <span class="scenario-viewer-category" data-i18n="duelistStory">
+                                    DUELIST STORY
+                                </span>
+
+                                <h2 id="scenario-viewer-title"></h2>
+
+                                <div class="scenario-viewer-section">
+                                    <span data-i18n="scenarioCharacters">CHARACTERS</span>
+                                    <p id="scenario-viewer-character"></p>
+                                </div>
+
+                                <div class="scenario-viewer-section">
+                                    <span data-i18n="scenarioContent">SCENARIO CONTENT</span>
+                                    <p id="scenario-viewer-text"></p>
+                                </div>
+
+                                <div
+                                    id="scenario-viewer-cards"
+                                    class="scenario-viewer-cards hidden"
+                                >
+                                    <span data-i18n="customCards">CUSTOM CARDS</span>
+                                    <div id="scenario-viewer-card-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DELETE CONFIRM MODAL -->
+                    <div id="scenario-delete-modal" class="delete-modal hidden">
+                        <div class="delete-modal-backdrop"></div>
+
+                        <div
+                            class="delete-modal-panel"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="delete-modal-title"
+                        >
+                            <div class="delete-modal-icon">
+                                <i class="fa-solid fa-trash"></i>
+                            </div>
+
+                            <span class="delete-modal-label" data-i18n="archiveTitleAccent">
+                                DUELIST ARCHIVE
+                            </span>
+
+                            <h2 id="delete-modal-title" data-i18n="deleteScenarioQuestion">
+                                DELETE SCENARIO?
+                            </h2>
+
+                            <p>
+                                <span data-i18n="deleteScenarioWarning">
+                                    This scenario will be permanently removed.
+                                </span>
+                                <br />
+                                <span data-i18n="deleteScenarioIrreversible">
+                                    This action cannot be undone.
+                                </span>
+                            </p>
+
+                            <div class="delete-modal-actions">
+                                <button
+                                    type="button"
+                                    id="cancel-delete-button"
+                                    class="secondary-button"
+                                    data-i18n="cancel"
+                                >
+                                    CANCEL
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="confirm-delete-button"
+                                    class="danger-button"
+                                    data-i18n="delete"
+                                >
+                                    DELETE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================
+    04. KC LIVE
+====================================== -->
+                <section id="page-live" class="page">
+                    <div class="page-container">
+                        <!-- PAGE HEADER -->
+                        <div class="page-heading">
+                            <button class="back-button" data-page="lobby">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span data-i18n="returnLobby">RETURN TO LOBBY</span>
+                            </button>
+
+                            <span class="section-label" data-i18n="liveSectionLabel">
+                                DUELIST SYSTEM / 03
+                            </span>
+
+                            <h1>KC <span data-i18n="liveTitleAccent">LIVE</span></h1>
+                        </div>
+
+                        <!-- LIVE CONTENT -->
+                        <div class="live-content">
+                            <!-- LIVE HEADER -->
+                            <div class="live-header">
+                                <div class="live-header-info">
+                                    <h2>
+                                        <span data-i18n="parodyFeed">PARODY</span>
+                                        <span data-i18n="parodyFeedAccent">FEED</span>
+                                    </h2>
+
+                                    <p data-i18n="parodyFeedDescription">
+                                        Hilarious scenarios and conversations from the Yu-Gi-Oh!
+                                        universe.
+                                    </p>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    id="live-create-button"
+                                    class="primary-button"
+                                >
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                    <span data-i18n="createParody">CREATE PARODY</span>
+                                </button>
+                            </div>
+
+                            <!-- PARODY CATEGORY FILTER -->
+                            <div class="live-filter" role="tablist" aria-label="Parody categories">
+                                <button
+                                    type="button"
+                                    class="live-filter-button active"
+                                    data-live-filter="all"
+                                    aria-selected="true"
+                                    data-i18n="allParodies"
+                                >
+                                    ALL PARODIES
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="live-filter-button"
+                                    data-live-filter="duelist"
+                                    aria-selected="false"
+                                    data-i18n="duelist"
+                                >
+                                    DUELIST
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="live-filter-button"
+                                    data-live-filter="character"
+                                    aria-selected="false"
+                                    data-i18n="character"
+                                >
+                                    CHARACTER
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="live-filter-button"
+                                    data-live-filter="series"
+                                    aria-selected="false"
+                                    data-i18n="series"
+                                >
+                                    SERIES
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="live-filter-button"
+                                    data-live-filter="card"
+                                    aria-selected="false"
+                                    data-i18n="card"
+                                >
+                                    CARD
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="live-filter-button"
+                                    data-live-filter="other"
+                                    aria-selected="false"
+                                    data-i18n="other"
+                                >
+                                    OTHER
+                                </button>
+                            </div>
+
+                            <!-- PARODY LIST -->
+                            <div id="live-parody-list" class="live-parody-list" aria-live="polite">
+                                <!-- JS renders parody cards -->
+                            </div>
+
+                            <!-- PARODY VIEWER -->
+                            <div id="live-parody-viewer" class="live-parody-viewer hidden">
+                                <div class="live-viewer-header">
+                                    <button type="button" id="live-viewer-back" class="back-button">
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                        <span data-i18n="backToFeed">BACK TO FEED</span>
+                                    </button>
+
+                                    <span
+                                        class="live-viewer-label"
+                                        data-i18n="parodyScriptReadingMode"
+                                    >
+                                        PARODY SCRIPT / READING MODE
+                                    </span>
+                                </div>
+
+                                <div class="live-viewer-content">
+                                    <span id="live-viewer-category" class="live-parody-category">
+                                        KAIBA CORPORATION
+                                    </span>
+
+                                    <h2 id="live-viewer-title">Parody Title</h2>
+
+                                    <div id="live-viewer-dialogue" class="live-viewer-dialogue">
+                                        <!-- JS inserts dialogue here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PARODY EDITOR -->
+                            <div id="live-parody-editor" class="live-parody-editor hidden">
+                                <div class="live-editor-header">
+                                    <span class="live-editor-label" data-i18n="authoringSystem">
+                                        AUTHORING SYSTEM
+                                    </span>
+
+                                    <h2>
+                                        <span data-i18n="create">CREATE</span>
+                                        <span data-i18n="parody">PARODY</span>
+                                    </h2>
+
+                                    <p data-i18n="parodyEditorDescription">
+                                        Write your own Yu-Gi-Oh! parody scenario.
+                                    </p>
+                                </div>
+
+                                <form id="live-parody-form">
+                                    <!-- TITLE -->
+                                    <div class="live-form-group">
+                                        <label for="live-parody-title" data-i18n="parodyTitle">
+                                            PARODY TITLE
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="live-parody-title"
+                                            placeholder="Enter parody title..."
+                                            data-i18n-placeholder="parodyTitlePlaceholder"
+                                            maxlength="100"
+                                            required
+                                        />
+                                    </div>
+
+                                    <!-- CATEGORY -->
+                                    <div class="live-form-group">
+                                        <label for="live-parody-category" data-i18n="category">
+                                            CATEGORY
+                                        </label>
+
+                                        <select id="live-parody-category" required>
+                                            <option value="duelist" data-i18n="duelist">
+                                                DUELIST
+                                            </option>
+                                            <option value="kaiba" data-i18n="kaiba">KAIBA</option>
+                                            <option value="5ds">YU-GI-OH! 5D'S</option>
+                                            <option value="card" data-i18n="card">CARD</option>
+                                            <option value="other" data-i18n="other">OTHER</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- CHARACTERS -->
+                                    <div class="live-form-group">
+                                        <label for="live-parody-characters" data-i18n="characters">
+                                            CHARACTERS
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="live-parody-characters"
+                                            placeholder="e.g. SETO KAIBA, JACK ATLAS"
+                                            data-i18n-placeholder="charactersPlaceholder"
+                                            maxlength="150"
+                                            required
+                                        />
+                                    </div>
+
+                                    <!-- DESCRIPTION -->
+                                    <div class="live-form-group">
+                                        <label
+                                            for="live-parody-description"
+                                            data-i18n="description"
+                                        >
+                                            DESCRIPTION
+                                        </label>
+
+                                        <textarea
+                                            id="live-parody-description"
+                                            placeholder="Briefly describe your parody..."
+                                            data-i18n-placeholder="parodyDescriptionPlaceholder"
+                                            rows="3"
+                                            maxlength="300"
+                                        ></textarea>
+                                    </div>
+
+                                    <!-- SCRIPT -->
+                                    <div class="live-form-group">
+                                        <label for="live-parody-script" data-i18n="parodyScript">
+                                            PARODY SCRIPT
+                                        </label>
+
+                                        <textarea
+                                            id="live-parody-script"
+                                            placeholder="Character: Dialogue..."
+                                            data-i18n-placeholder="parodyScriptPlaceholder"
+                                            rows="12"
+                                            required
+                                        ></textarea>
+
+                                        <p class="live-form-hint" data-i18n="parodyScriptHint">
+                                            Use Character: Dialogue format. Unmarked lines will be
+                                            spoken by SETO KAIBA.
+                                        </p>
+                                    </div>
+
+                                    <!-- ACTIONS -->
+                                    <div class="live-editor-actions">
+                                        <button
+                                            type="button"
+                                            id="live-editor-cancel"
+                                            class="secondary-button"
+                                            data-i18n="cancel"
+                                        >
+                                            CANCEL
+                                        </button>
+
+                                        <button type="submit" class="primary-button">
+                                            <i class="fa-solid fa-paper-plane"></i>
+                                            <span data-i18n="publishParody">PUBLISH PARODY</span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================
+            05. DUELIST ID
+        ====================================== -->
+                <section id="page-identity" class="page">
+                    <div class="page-container">
+                        <div class="page-heading">
+                            <button class="back-button" data-page="lobby">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span data-i18n="returnToLobby">RETURN TO LOBBY</span>
+                            </button>
+
+                            <span class="section-label" data-i18n="identitySectionLabel">
+                                DUELIST SYSTEM / 04
+                            </span>
+
+                            <h1>DUELIST <span>ID</span></h1>
+
+                            <p data-i18n="identityDescription">
+                                Your identity within Kaiba Corporation.
+                            </p>
+                        </div>
+
+                        <div class="identity-layout">
+                            <!-- ID PREVIEW -->
+                            <div class="identity-card">
+                                <div class="identity-card-top">
+                                    <span data-i18n="kaibaCorporation">KAIBA CORPORATION</span>
+                                    <span>KC / ID</span>
+                                </div>
+
+                                <div class="identity-card-main">
+                                    <div class="identity-card-emblem">KC</div>
+
+                                    <div class="identity-card-info">
+                                        <span data-i18n="authorizedDuelist">
+                                            AUTHORIZED DUELIST
+                                        </span>
+
+                                        <h2 id="id-preview-name" data-i18n="guestDuelist">
+                                            GUEST DUELIST
+                                        </h2>
+
+                                        <div
+                                            id="id-preview-title"
+                                            class="identity-card-title"
+                                        ></div>
+
+                                        <p id="id-preview-number">KC-000000</p>
+
+                                        <div id="id-preview-bio" class="identity-card-bio"></div>
+                                    </div>
+                                </div>
+
+                                <div class="identity-card-bottom">
+                                    <span data-i18n="duelistNetwork">DUELIST NETWORK</span>
+                                    <span data-i18n="verified">VERIFIED</span>
+                                </div>
+                            </div>
+
+                            <!-- ID CUSTOMIZATION -->
+                            <div class="identity-editor">
+                                <div class="panel-heading">
+                                    <h2 data-i18n="identitySettings">IDENTITY SETTINGS</h2>
+                                    <span data-i18n="profileEditor">PROFILE EDITOR</span>
+                                </div>
+
+                                <form id="identity-form">
+                                    <div class="form-group">
+                                        <label for="duelist-name" data-i18n="duelistName">
+                                            DUELIST NAME
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="duelist-name"
+                                            maxlength="24"
+                                            placeholder="Enter your name"
+                                            data-i18n-placeholder="duelistNamePlaceholder"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="duelist-title" data-i18n="duelistTitle">
+                                            DUELIST TITLE
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="duelist-title"
+                                            maxlength="40"
+                                            placeholder="Enter your title"
+                                            data-i18n-placeholder="duelistTitlePlaceholder"
+                                        />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="duelist-bio" data-i18n="profileDescription">
+                                            PROFILE DESCRIPTION
+                                        </label>
+
+                                        <textarea
+                                            id="duelist-bio"
+                                            rows="4"
+                                            maxlength="300"
+                                            placeholder="Tell us about yourself."
+                                            data-i18n-placeholder="duelistBioPlaceholder"
+                                        ></textarea>
+                                    </div>
+
+                                    <button type="submit" class="primary-button">
+                                        <span data-i18n="saveIdentity">SAVE IDENTITY</span>
+                                        <i class="fa-solid fa-check"></i>
+                                    </button>
+                                </form>
+
+                                <button id="download-id-button" class="secondary-button">
+                                    <span data-i18n="downloadDuelistId">DOWNLOAD DUELIST ID</span>
+                                    <i class="fa-solid fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <div id="review-modal" class="modal hidden">
+                <div class="modal-overlay"></div>
+
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <span>KC DECK VERIFICATION</span>
+
+                        <button id="close-review-modal" aria-label="Close">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="review-emblem">KC</div>
+
+                    <div class="review-result">
+                        <span id="review-status">SYSTEM REVIEW</span>
+
+                        <h2 id="review-title">DECK VERIFICATION</h2>
+
+                        <p id="kaiba-dialogue">"Let's see what you've got."</p>
+                    </div>
+
+                    <div id="review-details" class="review-details"></div>
+
+                    <button id="review-confirm-button" class="primary-button">CONFIRM</button>
+                </div>
+            </div>
+
+            <div id="scenario-modal" class="modal hidden">
+                <div class="modal-overlay"></div>
+
+                <div class="modal-content scenario-detail">
+                    <div class="modal-header">
+                        <span>DUELIST ARCHIVE</span>
+
+                        <button id="close-scenario-modal" aria-label="Close">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="scenario-detail-body">
+                        <span id="scenario-detail-character"> CHARACTER </span>
+
+                        <h2 id="scenario-detail-title">SCENARIO TITLE</h2>
+
+                        <div id="scenario-detail-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="toast" class="toast">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="toast-message">SYSTEM MESSAGE</span>
+            </div>
+
+        <!-- =====================================
+            KC AUTH MODAL
+====================================== -->
+        <div id="auth-modal" class="auth-modal" aria-hidden="true">
+            <div class="auth-backdrop" data-auth-close></div>
+
+            <section
+                class="auth-panel"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="auth-title"
+            >
+                <button class="auth-close" type="button" data-auth-close aria-label="Close">
+                    &times;
+                </button>
+
+                <div class="auth-brand">
+                    <span class="auth-brand-symbol">KC</span>
+                    <span>DUELIST NETWORK</span>
+                </div>
+
+                <div class="auth-heading">
+                    <span class="auth-eyebrow">IDENTITY VERIFICATION</span>
+                    <h2 id="auth-title">WELCOME, DUELIST.</h2>
+                    <p>Access your personal duelist account.</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-auth-tab="login">LOGIN</button>
+                    <button class="auth-tab" data-auth-tab="signup">SIGN UP</button>
+                </div>
+
+                <form id="auth-form">
+                    <div class="auth-field auth-signup-only">
+                        <label for="auth-nickname">DUELIST NAME</label>
+                        <input
+                            id="auth-nickname"
+                            type="text"
+                            placeholder="Enter your nickname"
+                            autocomplete="nickname"
+                        />
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="auth-id">DUELIST ID</label>
+                        <input
+                            id="auth-id"
+                            type="text"
+                            placeholder="Enter your Duelist ID"
+                            autocomplete="username"
+                            required
+                        />
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="auth-password">PASSWORD</label>
+                        <input
+                            id="auth-password"
+                            type="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        />
+                    </div>
+
+                    <p id="auth-message" class="auth-message" aria-live="polite"></p>
+
+                    <button id="auth-submit" class="auth-submit" type="submit">
+                        <span>LOGIN TO KC</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="auth-footer">KC NETWORK · ACCOUNT SYSTEM</div>
+            </section>
+        </div>
+
+        <script type="module" src="assets/js/app.js"></script>
+    </body>
+</html>

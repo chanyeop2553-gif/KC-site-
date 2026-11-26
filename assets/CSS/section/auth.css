@@ -1,0 +1,624 @@
+/* ========================================
+   KC AUTH SYSTEM - CLEANED CSS
+   LOGIN / SIGN UP MODAL
+======================================== */
+
+/* ========================================
+   01. AUTH MODAL
+======================================== */
+
+.auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.auth-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* BACKDROP */
+
+.auth-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(2, 7, 18, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* ========================================
+   02. AUTH PANEL
+======================================== */
+
+.auth-panel {
+    position: relative;
+    z-index: 1;
+
+    width: min(100%, 480px);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+
+    padding: 42px;
+
+    color: #f4f8ff;
+    background: linear-gradient(145deg, #152640, #0b172b);
+
+    border: 1px solid rgba(0, 217, 255, 0.4);
+
+    box-shadow:
+        0 0 0 1px rgba(0, 217, 255, 0.06),
+        0 0 35px rgba(0, 217, 255, 0.12),
+        0 30px 100px rgba(0, 0, 0, 0.55);
+
+    transform: translateY(24px) scale(0.98);
+    will-change: transform;
+
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.auth-modal.is-open .auth-panel {
+    transform: translateY(0) scale(1);
+}
+
+/* PANEL CORNER DECORATION */
+
+.auth-panel::before,
+.auth-panel::after {
+    content: "";
+    position: absolute;
+
+    width: 42px;
+    height: 42px;
+
+    pointer-events: none;
+}
+
+.auth-panel::before {
+    top: 0;
+    left: 0;
+
+    border-top: 2px solid var(--cyan-light);
+    border-left: 2px solid var(--cyan-light);
+}
+
+.auth-panel::after {
+    right: 0;
+    bottom: 0;
+
+    border-right: 2px solid var(--cyan-light);
+    border-bottom: 2px solid var(--cyan-light);
+}
+
+/* ========================================
+   03. CLOSE BUTTON
+======================================== */
+
+.auth-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    color: #c4d2e5;
+    background: transparent;
+    border: 1px solid transparent;
+
+    font-size: 28px;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.auth-close:hover {
+    color: #67ddff;
+    background: rgba(103, 221, 255, 0.08);
+    border-color: var(--border-active);
+
+    transform: rotate(90deg) scale(1.08);
+}
+
+/* ========================================
+   04. BRAND
+======================================== */
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    margin-bottom: 34px;
+
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #67ddff;
+}
+
+.auth-brand-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    color: #67ddff;
+    background: rgba(103, 221, 255, 0.08);
+    border: 1px solid var(--cyan-light);
+
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.12);
+}
+
+/* ========================================
+   05. HEADING
+======================================== */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    color: #a9bfd9;
+}
+
+.auth-heading h2 {
+    margin-bottom: 12px;
+
+    font-family: var(--font-display);
+    font-size: clamp(20px, 4vw, 26px);
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #f4f8ff;
+}
+
+.auth-heading p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #c4d2e5;
+}
+
+/* ========================================
+   06. AUTH TABS
+======================================== */
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    margin-bottom: 28px;
+    padding: 4px;
+
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border);
+}
+
+.auth-tab {
+    position: relative;
+
+    padding: 13px 10px;
+
+    color: #c4d2e5;
+    background: transparent;
+    border: 1px solid transparent;
+
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.auth-tab:not(.active):hover {
+    color: #67ddff;
+    background: rgba(103, 221, 255, 0.06);
+}
+
+.auth-tab.active {
+    color: #67ddff;
+    background: rgba(103, 221, 255, 0.12);
+    border-color: rgba(103, 221, 255, 0.4);
+
+    box-shadow: inset 0 0 18px rgba(0, 217, 255, 0.04);
+}
+
+/* ========================================
+   07. AUTH FORM
+======================================== */
+
+#auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.auth-field label {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    color: #b8c9e0;
+}
+
+/* INPUT */
+
+.auth-field input {
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    color: #f4f8ff;
+    background: rgba(16, 30, 51, 0.95);
+
+    border: 1px solid #354b68;
+    border-radius: 2px;
+
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: 500;
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* PLACEHOLDER */
+
+.auth-field input::placeholder {
+    color: #8296b2;
+}
+
+/* INPUT HOVER */
+
+.auth-field input:hover {
+    border-color: rgba(0, 217, 255, 0.3);
+}
+
+/* INPUT FOCUS */
+
+.auth-field input:focus {
+    border-color: #67ddff;
+    background: rgba(16, 30, 51, 0.95);
+
+    box-shadow: 0 0 0 3px rgba(103, 221, 255, 0.12);
+
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   08. SIGN UP FIELD
+======================================== */
+
+.auth-signup-only {
+    display: none;
+}
+
+.auth-modal.is-signup .auth-signup-only {
+    display: flex;
+}
+
+/* ========================================
+   09. AUTH MESSAGE
+======================================== */
+
+.auth-message {
+    min-height: 18px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #c4d2e5;
+}
+
+.auth-message.error {
+    color: #ff647c;
+}
+
+.auth-message.success {
+    color: #5dffb2;
+}
+
+/* ========================================
+   10. SUBMIT BUTTON
+======================================== */
+
+.auth-submit {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    width: 100%;
+    min-height: 54px;
+
+    margin-top: 4px;
+    padding: 15px;
+
+    color: #04111c;
+    background: #67ddff;
+
+    border: 1px solid #67ddff;
+    border-radius: 2px;
+
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* BUTTON SHINE */
+
+.auth-submit::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+
+    z-index: -1;
+}
+
+.auth-submit:hover {
+    color: #04111c;
+    background: #a8efff;
+
+    box-shadow:
+        0 0 24px rgba(0, 217, 255, 0.25),
+        0 0 50px rgba(0, 217, 255, 0.08);
+
+    transform: translateY(-2px);
+}
+
+.auth-submit:hover::before {
+    left: 140%;
+}
+
+.auth-submit:active {
+    transform: scale(0.98);
+}
+
+.auth-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* SUBMIT ICON */
+
+.auth-submit i {
+    font-size: 14px;
+    transition: transform 0.25s ease;
+}
+
+.auth-submit:hover i {
+    transform: translateX(5px);
+}
+
+/* ========================================
+   11. AUTH FOOTER
+======================================== */
+
+.auth-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    font-family: var(--font-display);
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: #93a9c6;
+}
+
+/* ========================================
+   12. BODY SCROLL LOCK
+======================================== */
+
+body.auth-open {
+    overflow: hidden;
+}
+
+/* ========================================
+   13. RESPONSIVE — TABLET
+======================================== */
+
+@media (max-width: 768px) {
+    .auth-modal {
+        padding: 20px;
+    }
+
+    .auth-panel {
+        padding: 34px 28px;
+    }
+
+    .auth-brand {
+        margin-bottom: 28px;
+    }
+
+    .auth-heading {
+        margin-bottom: 24px;
+    }
+}
+
+/* ========================================
+   14. RESPONSIVE — MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+    .auth-modal {
+        padding: 14px;
+    }
+
+    .auth-panel {
+        padding: 32px 22px 24px;
+        max-height: calc(100dvh - 28px);
+    }
+
+    .auth-brand {
+        gap: 10px;
+        margin-bottom: 24px;
+
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .auth-brand-symbol {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .auth-heading h2 {
+        font-size: 21px;
+    }
+
+    .auth-heading p {
+        font-size: 12px;
+    }
+
+    .auth-tabs {
+        margin-bottom: 22px;
+    }
+
+    .auth-tab {
+        padding: 12px 8px;
+        font-size: 10px;
+    }
+
+    #auth-form {
+        gap: 17px;
+    }
+
+    .auth-field input {
+        min-height: 46px;
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .auth-submit {
+        min-height: 50px;
+        font-size: 11px;
+    }
+
+    .auth-footer {
+        margin-top: 24px;
+        padding-top: 16px;
+        font-size: 8px;
+    }
+}
+
+/* ========================================
+   15. RESPONSIVE — SMALL MOBILE
+======================================== */
+
+@media (max-width: 360px) {
+    .auth-panel {
+        padding: 30px 18px 22px;
+    }
+
+    .auth-heading h2 {
+        font-size: 18px;
+    }
+
+    .auth-brand {
+        font-size: 9px;
+    }
+
+    .auth-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+/* ========================================
+   16. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-modal,
+    .auth-panel,
+    .auth-tab,
+    .auth-field input,
+    .auth-submit,
+    .auth-submit::before,
+    .auth-close {
+        transition: none;
+    }
+
+    .auth-field input:focus {
+        transform: none;
+    }
+}

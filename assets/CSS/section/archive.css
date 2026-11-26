@@ -1,0 +1,1338 @@
+/* ==================================================
+   KC DUELIST NETWORK
+   DUELIST ARCHIVE — FINAL ICE CRYSTAL
+   Metallic Kaiba Blue / Unified Glass System
+================================================== */
+
+/* 01. DESIGN FOUNDATION */
+
+#page-archive {
+    --archive-accent: #79d9ff;
+    --archive-accent-bright: #c8f3ff;
+    --archive-accent-soft: rgba(121, 217, 255, 0.15);
+    --archive-border: rgba(166, 225, 255, 0.25);
+    --archive-border-strong: rgba(190, 237, 255, 0.48);
+    --archive-panel: rgba(88, 155, 202, 0.15);
+    --archive-panel-light: rgba(155, 220, 255, 0.13);
+    --archive-panel-dark: rgba(8, 31, 57, 0.48);
+    --archive-text: #effaff;
+    --archive-text-soft: #c9e4f5;
+    --archive-muted: #9bb8d0;
+    --archive-shadow: 0 18px 45px rgba(0, 15, 36, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    overflow-x: hidden;
+    color: var(--archive-text);
+
+    background:
+        radial-gradient(ellipse at 82% 8%, rgba(125, 220, 255, 0.23), transparent 43%),
+        radial-gradient(ellipse at 8% 78%, rgba(0, 174, 255, 0.15), transparent 42%),
+        radial-gradient(ellipse at 50% 45%, rgba(75, 155, 215, 0.12), transparent 65%),
+        linear-gradient(135deg, #19466f 0%, #12365c 38%, #0b2949 72%, #081e38 100%);
+
+    padding-bottom: 48px;
+}
+
+#page-archive::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.055),
+        transparent 32%,
+        transparent 70%,
+        rgba(121, 217, 255, 0.055)
+    );
+}
+
+/* 02. PAGE CONTAINER */
+
+#page-archive .page-container {
+    position: relative;
+    width: min(100% - 80px, 1440px);
+    margin-inline: auto;
+    padding-bottom: 120px;
+}
+
+/* 03. TOOLBAR */
+
+#page-archive .archive-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 36px;
+}
+
+#page-archive .archive-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 04. PRIMARY BUTTON */
+
+#page-archive #create-scenario-button {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+
+    color: #08243e;
+    background: linear-gradient(135deg, #e0f9ff 0%, #a5eaff 48%, #70d0f8 100%);
+    border: 1px solid rgba(230, 251, 255, 0.9);
+    border-radius: 10px;
+
+    box-shadow:
+        0 7px 22px rgba(74, 190, 245, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+#page-archive #create-scenario-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.48) 50%,
+        transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.55s ease;
+}
+
+#page-archive #create-scenario-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow:
+        0 10px 28px rgba(74, 190, 245, 0.3),
+        inset 0 1px 0 #fff;
+}
+
+#page-archive #create-scenario-button:hover::before {
+    transform: translateX(120%);
+}
+
+#page-archive #create-scenario-button:active {
+    transform: translateY(0);
+}
+
+/* 05. SCENARIO LIST */
+
+#page-archive .scenario-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#page-archive .scenario-list .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 220px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#page-archive .scenario-list .empty-state p {
+    display: block;
+    width: auto;
+    margin: 0;
+    text-align: center;
+}
+
+/* 06. SCENARIO CARD */
+
+#page-archive .scenario-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px;
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(160, 220, 250, 0.19),
+        rgba(70, 135, 185, 0.14) 42%,
+        rgba(8, 35, 64, 0.42)
+    );
+
+    border: 1px solid var(--archive-border);
+    border-radius: 17px;
+
+    backdrop-filter: blur(24px) saturate(155%);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+
+    box-shadow: var(--archive-shadow);
+    animation: archiveCardReveal 0.55s ease both;
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#page-archive .scenario-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.1),
+        transparent 30%,
+        transparent 75%,
+        rgba(121, 217, 255, 0.07)
+    );
+}
+
+#page-archive .scenario-card:hover {
+    border-color: var(--archive-border-strong);
+    background: linear-gradient(
+        145deg,
+        rgba(175, 230, 255, 0.23),
+        rgba(78, 145, 195, 0.17) 45%,
+        rgba(9, 39, 70, 0.48)
+    );
+    box-shadow:
+        0 18px 42px rgba(0, 13, 32, 0.22),
+        0 0 22px rgba(121, 217, 255, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transform: translateY(-3px);
+}
+
+#page-archive .scenario-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+#page-archive .scenario-label {
+    color: #a6eaff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-shadow: 0 0 14px rgba(121, 217, 255, 0.25);
+}
+
+#page-archive .scenario-card h3 {
+    margin: 0 0 12px;
+    color: #f3fbff;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+#page-archive .scenario-character {
+    margin-bottom: 18px;
+    color: #b5d4e9;
+    font-size: 13px;
+}
+
+#page-archive .scenario-content {
+    color: #dceefa;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 07. SCENARIO EDITOR */
+
+#page-archive #scenario-editor {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 36px;
+    margin-bottom: 32px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(155, 215, 250, 0.2),
+        rgba(65, 130, 180, 0.15) 45%,
+        rgba(7, 30, 56, 0.48)
+    );
+
+    border: 1px solid var(--archive-border);
+    border-radius: 19px;
+
+    backdrop-filter: blur(26px) saturate(155%);
+    -webkit-backdrop-filter: blur(26px) saturate(155%);
+
+    box-shadow: var(--archive-shadow);
+}
+
+#page-archive #scenario-editor::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.09),
+        transparent 35%,
+        transparent 72%,
+        rgba(121, 217, 255, 0.06)
+    );
+}
+
+#page-archive #scenario-editor .panel-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+#page-archive #scenario-editor .panel-heading h2 {
+    margin: 0;
+    color: #f1faff;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+#page-archive #scenario-editor .panel-heading span {
+    color: #b1d2e8;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#page-archive #scenario-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    margin: 0;
+}
+
+#page-archive #scenario-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+#page-archive #scenario-form label {
+    display: block;
+    color: #c3e0f2;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+#page-archive #scenario-form input,
+#page-archive #scenario-form textarea,
+#page-archive #scenario-form select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 18px;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #f1faff;
+
+    background: linear-gradient(135deg, rgba(5, 34, 60, 0.58), rgba(11, 48, 78, 0.68));
+    border: 1px solid rgba(166, 225, 255, 0.28);
+    border-radius: 11px;
+    outline: none;
+
+    box-shadow:
+        inset 0 2px 8px rgba(0, 10, 25, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#page-archive #scenario-form input {
+    min-height: 54px;
+}
+
+#page-archive #scenario-form textarea {
+    min-height: 280px;
+    line-height: 1.8;
+    resize: vertical;
+}
+
+#page-archive #scenario-form select {
+    min-height: 54px;
+    padding: 0 18px;
+    cursor: pointer;
+}
+
+#page-archive #scenario-form input::placeholder,
+#page-archive #scenario-form textarea::placeholder {
+    color: #86a7c1;
+}
+
+#page-archive #scenario-form input:focus,
+#page-archive #scenario-form textarea:focus,
+#page-archive #scenario-form select:focus {
+    border-color: rgba(121, 217, 255, 0.78);
+    background: linear-gradient(135deg, rgba(8, 42, 72, 0.78), rgba(14, 55, 88, 0.82));
+    box-shadow:
+        0 0 0 3px rgba(121, 217, 255, 0.1),
+        0 0 22px rgba(121, 217, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#page-archive #scenario-form select option {
+    color: #edf8ff;
+    background: #0c2946;
+}
+
+/* 08. FORM ACTIONS */
+
+#page-archive #scenario-editor .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+#page-archive #scenario-editor .form-actions button {
+    min-height: 48px;
+    padding: 0 25px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#page-archive #cancel-scenario-button {
+    color: #d2e6f4;
+    background: rgba(140, 190, 225, 0.13);
+    border: 1px solid rgba(166, 213, 244, 0.28);
+}
+
+#page-archive #cancel-scenario-button:hover {
+    color: #fff;
+    background: rgba(121, 190, 230, 0.22);
+    border-color: rgba(190, 237, 255, 0.5);
+}
+
+#page-archive #scenario-editor .form-actions button[type="submit"] {
+    color: #08243e;
+    background: linear-gradient(135deg, #e0f9ff, #a5eaff 48%, #70d0f8);
+    border: 1px solid rgba(230, 251, 255, 0.9);
+    box-shadow:
+        0 6px 20px rgba(66, 185, 239, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+#page-archive #scenario-editor .form-actions button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 9px 25px rgba(66, 185, 239, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 09. DELETE BUTTON */
+
+#page-archive .delete-scenario-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+
+    color: #ffb6c0;
+    background: rgba(255, 100, 120, 0.08);
+    border: 1px solid rgba(255, 150, 165, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#page-archive .delete-scenario-button:hover {
+    color: #fff;
+    background: rgba(220, 65, 85, 0.78);
+    border-color: rgba(255, 180, 190, 0.8);
+    box-shadow: 0 0 18px rgba(255, 75, 95, 0.2);
+    transform: translateY(-1px);
+}
+
+#page-archive .delete-scenario-button:active {
+    transform: translateY(0);
+}
+
+/* 10. DELETE MODAL */
+
+#page-archive .delete-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+#page-archive .delete-modal.hidden {
+    display: none;
+}
+
+#page-archive .delete-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 13, 29, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+#page-archive .delete-modal-panel {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 36px;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(135, 195, 230, 0.34),
+        rgba(35, 83, 125, 0.82) 48%,
+        rgba(7, 29, 54, 0.96)
+    );
+
+    border: 1px solid rgba(190, 237, 255, 0.4);
+    border-radius: 20px;
+
+    backdrop-filter: blur(28px) saturate(155%);
+    -webkit-backdrop-filter: blur(28px) saturate(155%);
+
+    box-shadow:
+        0 30px 90px rgba(0, 8, 22, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    animation: deleteModalEnter 0.25s ease both;
+}
+
+#page-archive .delete-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 20px;
+    color: #ffb6c0;
+    font-size: 20px;
+    background: rgba(255, 100, 120, 0.13);
+    border: 1px solid rgba(255, 170, 180, 0.34);
+    border-radius: 16px;
+}
+
+#page-archive .delete-modal-label {
+    color: #b9d8eb;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+#page-archive #delete-modal-title {
+    margin: 14px 0;
+    color: #f4fbff;
+    font-size: 24px;
+    letter-spacing: -0.5px;
+}
+
+#page-archive .delete-modal-panel p {
+    margin: 0;
+    color: #d0e5f3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#page-archive .delete-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+#page-archive .delete-modal-actions button {
+    flex: 1;
+    min-height: 48px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#page-archive #cancel-delete-button {
+    color: #d2e6f4;
+    background: rgba(140, 190, 225, 0.14);
+    border: 1px solid rgba(166, 213, 244, 0.28);
+}
+
+#page-archive #cancel-delete-button:hover {
+    color: #fff;
+    background: rgba(121, 190, 230, 0.23);
+    border-color: rgba(190, 237, 255, 0.5);
+}
+
+#page-archive #confirm-delete-button {
+    color: #fff;
+    background: rgba(210, 65, 85, 0.84);
+    border: 1px solid rgba(255, 160, 175, 0.48);
+}
+
+#page-archive #confirm-delete-button:hover {
+    background: #df5369;
+    box-shadow: 0 5px 18px rgba(255, 75, 95, 0.22);
+    transform: translateY(-2px);
+}
+
+@keyframes deleteModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 11. CUSTOM CARD EDITOR */
+
+#page-archive .custom-card-editor {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 12px;
+    padding: 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(140, 205, 240, 0.18),
+        rgba(45, 105, 155, 0.14) 48%,
+        rgba(7, 29, 54, 0.42)
+    );
+
+    border: 1px solid var(--archive-border);
+    border-radius: 16px;
+
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+
+    box-shadow: var(--archive-shadow);
+}
+
+#page-archive .custom-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(166, 225, 255, 0.22);
+}
+
+#page-archive .custom-card-heading h3 {
+    margin: 0;
+    color: #effaff;
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+#page-archive .custom-card-heading span {
+    color: #b0cee3;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 1.5px;
+}
+
+#page-archive .custom-card-heading h3::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 14px;
+    margin-right: 10px;
+    vertical-align: -2px;
+    background: linear-gradient(180deg, #d2f6ff, #54c9f5);
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(121, 217, 255, 0.4);
+}
+
+#page-archive .custom-card-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    background: rgba(20, 65, 100, 0.25);
+    border: 1px solid rgba(166, 225, 255, 0.2);
+    border-radius: 13px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#page-archive .custom-card-fields.hidden {
+    display: none;
+}
+
+#page-archive #custom-card-effect {
+    min-height: 180px;
+    line-height: 1.8;
+}
+
+#page-archive .custom-card-editor input:hover,
+#page-archive .custom-card-editor select:hover,
+#page-archive .custom-card-editor textarea:hover {
+    border-color: rgba(121, 217, 255, 0.48);
+}
+
+/* 12. MONSTER CATEGORY */
+
+#custom-monster-category {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.monster-category-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.monster-category-group > span {
+    display: block;
+    flex-basis: 100%;
+    margin-bottom: 4px;
+}
+
+.monster-category-group label {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: auto !important;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.monster-category-group input[type="checkbox"] {
+    appearance: auto;
+    -webkit-appearance: checkbox;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px;
+    min-height: 16px;
+    margin: 0;
+    padding: 0;
+    flex: 0 0 16px;
+    cursor: pointer;
+    accent-color: #79d9ff;
+}
+
+/* 13. VIEWER */
+
+#page-archive .scenario-viewer {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    animation: archiveViewerEnter 0.45s ease both;
+}
+
+#page-archive .scenario-viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--archive-border);
+}
+
+#page-archive .scenario-viewer-label {
+    color: #b0cde2;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+#page-archive .scenario-viewer-content {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: clamp(25px, 5vw, 55px);
+
+    background:
+        radial-gradient(circle at 0% 0%, rgba(121, 217, 255, 0.16), transparent 42%),
+        linear-gradient(
+            145deg,
+            rgba(140, 205, 240, 0.2),
+            rgba(40, 95, 140, 0.18) 45%,
+            rgba(6, 29, 55, 0.5)
+        );
+
+    border: 1px solid var(--archive-border);
+    border-radius: 19px;
+
+    backdrop-filter: blur(25px) saturate(155%);
+    -webkit-backdrop-filter: blur(25px) saturate(155%);
+
+    box-shadow: var(--archive-shadow);
+}
+
+#page-archive .scenario-viewer-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.09),
+        transparent 32%,
+        transparent 76%,
+        rgba(121, 217, 255, 0.06)
+    );
+}
+
+#page-archive .scenario-viewer-category {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 7px 13px;
+    background: rgba(121, 217, 255, 0.14);
+    border: 1px solid rgba(166, 225, 255, 0.32);
+    border-radius: 6px;
+    color: #b8efff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+#page-archive #scenario-viewer-title {
+    margin: 0;
+    color: #f4fbff;
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    text-shadow: 0 2px 18px rgba(0, 16, 35, 0.2);
+}
+
+#page-archive .scenario-viewer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 25px;
+    background: linear-gradient(135deg, rgba(150, 215, 248, 0.12), rgba(20, 65, 100, 0.2));
+    border: 1px solid rgba(166, 225, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#page-archive .scenario-viewer-section > span,
+#page-archive .scenario-viewer-cards > span {
+    color: #a8eaff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#page-archive .scenario-viewer-section p {
+    margin: 0;
+    color: #e0f0fa;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#page-archive .scenario-viewer-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(166, 225, 255, 0.22);
+}
+
+#page-archive #scenario-viewer-card-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+@keyframes archiveCardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes archiveViewerEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 14. CUSTOM CARD DESIGN */
+
+#page-archive .custom-card-item,
+#page-archive .scenario-viewer-card {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        rgba(130, 195, 232, 0.23),
+        rgba(35, 85, 125, 0.32) 48%,
+        rgba(6, 28, 52, 0.74)
+    );
+
+    border: 1px solid rgba(166, 225, 255, 0.3);
+    border-radius: 15px;
+
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+
+    box-shadow:
+        0 9px 26px rgba(0, 12, 30, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+#page-archive .custom-card-item::before,
+#page-archive .scenario-viewer-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--archive-card-accent, #79d9ff);
+    box-shadow: 0 0 14px var(--archive-card-accent, #79d9ff);
+}
+
+#page-archive .custom-card-item::after,
+#page-archive .scenario-viewer-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.08),
+        transparent 35%,
+        transparent 75%,
+        rgba(121, 217, 255, 0.045)
+    );
+}
+
+#page-archive .custom-card-item:hover,
+#page-archive .scenario-viewer-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--archive-card-accent, #79d9ff);
+    box-shadow:
+        0 14px 32px rgba(0, 12, 30, 0.25),
+        0 0 18px rgba(121, 217, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+#page-archive [data-card-type="monster"] {
+    --archive-card-accent: #e9bd7b;
+}
+
+#page-archive [data-card-type="spell"] {
+    --archive-card-accent: #69e0ce;
+}
+
+#page-archive [data-card-type="trap"] {
+    --archive-card-accent: #d1a1f0;
+}
+
+#page-archive .custom-card-item-info,
+#page-archive .scenario-viewer-card {
+    padding: 18px;
+}
+
+#page-archive .custom-card-item h4,
+#page-archive .scenario-viewer-card h4 {
+    margin: 10px 0;
+    color: #f3fbff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+#page-archive .custom-card-item-type,
+#page-archive .scenario-viewer-card-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border: 1px solid var(--archive-card-accent);
+    border-radius: 999px;
+    color: var(--archive-card-accent);
+    background: rgba(121, 217, 255, 0.09);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+#page-archive .custom-card-item p,
+#page-archive .scenario-viewer-card-details {
+    color: rgba(225, 242, 252, 0.86);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#page-archive .custom-card-item-effect,
+#page-archive .scenario-viewer-card-effect {
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid rgba(166, 225, 255, 0.18);
+    border-radius: 10px;
+    background: rgba(4, 28, 50, 0.48);
+    color: rgba(240, 249, 255, 0.93);
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#page-archive .custom-card-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#page-archive .custom-card-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#page-archive .custom-card-item-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+#page-archive .edit-custom-card-button,
+#page-archive .remove-custom-card-button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(166, 225, 255, 0.3);
+    border-radius: 9px;
+    background: rgba(40, 100, 145, 0.48);
+    color: #b8efff;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+#page-archive .edit-custom-card-button:hover {
+    border-color: #79d9ff;
+    background: rgba(121, 217, 255, 0.2);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+#page-archive .remove-custom-card-button {
+    color: #ffabb5;
+}
+
+#page-archive .remove-custom-card-button:hover {
+    border-color: #ffabb5;
+    background: rgba(255, 80, 100, 0.17);
+    color: #ffe2e6;
+    transform: translateY(-1px);
+}
+
+/* 15. HIDDEN */
+
+#page-archive .hidden {
+    display: none !important;
+}
+
+/* 16. RESPONSIVE */
+
+@media (max-width: 1200px) {
+    #page-archive .page-container {
+        width: min(100% - 56px, 1440px);
+    }
+}
+
+@media (max-width: 768px) {
+    #page-archive .page-container {
+        width: calc(100% - 36px);
+    }
+
+    #page-archive .archive-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #page-archive #create-scenario-button {
+        width: 100%;
+    }
+
+    #page-archive .scenario-card {
+        padding: 22px;
+    }
+
+    #page-archive .scenario-card h3 {
+        font-size: 19px;
+    }
+
+    #page-archive #scenario-editor {
+        padding: 24px;
+    }
+
+    #page-archive #scenario-editor .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #page-archive #scenario-editor .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    #page-archive #scenario-editor .form-actions button {
+        width: 100%;
+    }
+
+    #page-archive .custom-card-editor {
+        padding: 22px;
+        gap: 22px;
+    }
+
+    #page-archive .custom-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #page-archive .custom-card-heading h3 {
+        font-size: 13px;
+    }
+
+    #page-archive .custom-card-fields {
+        padding: 18px;
+        gap: 20px;
+    }
+
+    #page-archive .scenario-viewer-content {
+        padding: 28px 22px;
+    }
+
+    #page-archive .scenario-viewer-section {
+        padding: 18px;
+    }
+
+    #page-archive #scenario-viewer-card-list {
+        grid-template-columns: 1fr;
+    }
+
+    #page-archive .scenario-viewer-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #page-archive .custom-card-item-info,
+    #page-archive .scenario-viewer-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    #page-archive .page-container {
+        width: calc(100% - 28px);
+    }
+
+    #page-archive .scenario-card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    #page-archive .scenario-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #page-archive #scenario-editor {
+        padding: 20px 16px;
+    }
+
+    #page-archive #scenario-editor .panel-heading h2 {
+        font-size: 19px;
+    }
+
+    #page-archive #scenario-form input,
+    #page-archive #scenario-form textarea,
+    #page-archive #scenario-form select {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    #page-archive .delete-modal-panel {
+        padding: 28px 20px;
+    }
+
+    #page-archive .delete-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    #page-archive .custom-card-editor {
+        padding: 17px;
+    }
+
+    #page-archive .custom-card-fields {
+        padding: 14px;
+    }
+
+    #page-archive .custom-card-heading span {
+        font-size: 9px;
+    }
+
+    #page-archive .scenario-viewer-content {
+        padding: 22px 16px;
+        border-radius: 15px;
+    }
+
+    #page-archive .scenario-viewer-section {
+        padding: 16px;
+    }
+
+    #page-archive #scenario-viewer-title {
+        font-size: 25px;
+    }
+}
+
+/* 17. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    #page-archive .scenario-card,
+    #page-archive .scenario-viewer,
+    #page-archive .delete-modal-panel {
+        animation: none !important;
+    }
+
+    #page-archive *,
+    #page-archive *::before,
+    #page-archive *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* ==================================================
+   KC DUELIST NETWORK
+   PAGE CANVAS — ROOT OVERLAY REMOVAL
+   Keep Inner Glass Effects
+================================================== */
+
+#page-archive::before,
+#page-live::before,
+#page-identity::before {
+    content: none !important;
+    display: none !important;
+}

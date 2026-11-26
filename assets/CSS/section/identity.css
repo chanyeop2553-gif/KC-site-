@@ -1,0 +1,594 @@
+/* ==================================================
+   KC DUELIST NETWORK
+   DUELIST ID — FINAL ICE CRYSTAL
+   Canvas Matched / Metallic Kaiba Blue
+================================================== */
+
+/* 01. DESIGN FOUNDATION */
+
+#page-identity {
+    --identity-accent: #79d9ff;
+    --identity-accent-bright: #b9edff;
+    --identity-accent-soft: rgba(121, 217, 255, 0.15);
+    --identity-border: rgba(166, 225, 255, 0.27);
+    --identity-panel: rgba(90, 155, 200, 0.17);
+    --identity-text: #effaff;
+    --identity-muted: #a0bdd3;
+    --identity-glow: 0 18px 42px rgba(0, 14, 34, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+    position: relative;
+    isolation: isolate;
+    color: var(--identity-text);
+
+    background:
+        radial-gradient(ellipse at 50% 12%, rgba(110, 205, 250, 0.22), transparent 45%),
+        radial-gradient(ellipse at 90% 90%, rgba(0, 217, 255, 0.1), transparent 45%),
+        linear-gradient(135deg, #19466f 0%, #12365c 48%, #081e38 100%);
+}
+
+#page-identity::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.05),
+        transparent 34%,
+        transparent 72%,
+        rgba(121, 217, 255, 0.05)
+    );
+}
+
+/* 02. PAGE CONTAINER */
+
+#page-identity .page-container {
+    position: relative;
+    width: min(100% - 80px, 1440px);
+    margin-inline: auto;
+}
+
+/* 03. IDENTITY LAYOUT */
+
+#page-identity .identity-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: 32px;
+}
+
+/* 04. IDENTITY CARD */
+
+#page-identity .identity-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: 100%;
+    aspect-ratio: 12 / 7;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    box-sizing: border-box;
+
+    container-type: inline-size;
+
+    border: 1px solid rgba(195, 237, 255, 0.7);
+    border-radius: 5px;
+
+    /* Canvas PNG와 동일한 배경 */
+    background: linear-gradient(135deg, #102b52 0%, #07162d 50%, #020813 100%);
+
+    box-shadow:
+        0 22px 48px rgba(0, 12, 30, 0.3),
+        0 0 28px rgba(121, 217, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -2px 0 rgba(0, 10, 25, 0.28);
+
+    transition: box-shadow 0.3s ease;
+}
+
+#page-identity .identity-card::before {
+    content: "";
+    position: absolute;
+    inset: 3.428% 2%;
+    z-index: 5;
+    border: 0.333cqw solid rgba(155, 229, 255, 0.95);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.045),
+        transparent 40%,
+        rgba(121, 217, 255, 0.025)
+    );
+    box-shadow:
+        inset 0 0 18px rgba(121, 217, 255, 0.08),
+        0 0 14px rgba(121, 217, 255, 0.12);
+    pointer-events: none;
+}
+
+#page-identity .identity-card::after {
+    content: "";
+    position: absolute;
+    inset: 5.714% 3.333%;
+    z-index: 5;
+    border: 0.083cqw solid rgba(190, 237, 255, 0.38);
+    background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.035),
+        transparent 35%,
+        transparent 75%,
+        rgba(121, 217, 255, 0.035)
+    );
+    pointer-events: none;
+}
+
+#page-identity .identity-card:hover {
+    box-shadow:
+        0 25px 55px rgba(0, 12, 30, 0.34),
+        0 0 34px rgba(121, 217, 255, 0.17),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* 05. CARD HEADER */
+
+#page-identity .identity-card-top {
+    position: absolute;
+    top: 10.5%;
+    left: 5.833%;
+    right: 5.833%;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.5%;
+
+    border-bottom: 0.083cqw solid rgba(180, 235, 255, 0.55);
+    color: #79d9ff;
+
+    font-family: Arial, sans-serif;
+    font-size: 2.333cqw;
+    font-weight: 700;
+    letter-spacing: 0;
+
+    text-shadow: 0 0 12px rgba(121, 217, 255, 0.2);
+}
+
+/* 06. CARD MAIN */
+
+#page-identity .identity-card-main {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* 07. KC EMBLEM */
+
+#page-identity .identity-card-emblem {
+    position: absolute;
+    left: 15.833%;
+    top: 47.143%;
+    transform: translate(-50%, -50%);
+
+    display: grid;
+    place-items: center;
+    width: 17.5%;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+
+    border: 0.25cqw solid rgba(166, 235, 255, 0.95);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.22), transparent 45%),
+        linear-gradient(145deg, rgba(121, 217, 255, 0.2), rgba(20, 90, 145, 0.28));
+
+    color: #b9edff;
+    font-family: Arial, sans-serif;
+    font-size: 7.667cqw;
+    font-weight: 700;
+    letter-spacing: 0;
+
+    box-shadow:
+        0 0 20px rgba(121, 217, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -5px 14px rgba(0, 20, 45, 0.18);
+}
+
+/* 08. DUELIST INFORMATION */
+
+#page-identity .identity-card-info {
+    position: absolute;
+    inset: 0;
+    display: block;
+    min-width: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#page-identity .identity-card-info > span {
+    position: absolute;
+    left: 29.167%;
+    top: 25.5%;
+    color: #79d9ff;
+    font-family: Arial, sans-serif;
+    font-size: 1.833cqw;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+#page-identity .identity-card-info h2 {
+    position: absolute;
+    left: 29.167%;
+    top: 32.5%;
+    margin: 0;
+
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 4.333cqw;
+    font-weight: 700;
+    letter-spacing: 0;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    text-shadow: 0 2px 14px rgba(0, 15, 35, 0.22);
+}
+
+#page-identity .identity-card-title {
+    position: absolute;
+    left: 29.167%;
+    top: 43.2%;
+    color: #a9c9e8;
+    font-family: Arial, sans-serif;
+    font-size: 2.167cqw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#page-identity .identity-card-title:empty {
+    display: none;
+}
+
+#page-identity .identity-card-info p {
+    position: absolute;
+    left: 29.167%;
+    top: 53.3%;
+    margin: 0;
+
+    color: #79d9ff;
+    font-family: monospace;
+    font-size: 2.833cqw;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+}
+
+#page-identity .identity-card-bio {
+    position: absolute;
+    left: 29.167%;
+    top: 64%;
+    width: 58.333%;
+
+    color: #9cb4d0;
+    font-family: Arial, sans-serif;
+    font-size: 1.833cqw;
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+#page-identity .identity-card-bio:empty {
+    display: none;
+}
+
+/* 09. CARD FOOTER */
+
+#page-identity .identity-card-bottom {
+    position: absolute;
+    left: 5.833%;
+    right: 5.833%;
+    top: 81.43%;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 0;
+    padding-top: 2%;
+
+    border-top: 0.083cqw solid rgba(121, 217, 255, 0.35);
+
+    color: #79d9ff;
+    font-family: Arial, sans-serif;
+    font-size: 2cqw;
+    font-weight: 700;
+    letter-spacing: 0;
+
+    text-shadow: 0 0 10px rgba(121, 217, 255, 0.16);
+}
+
+#page-identity .identity-card-bottom span:last-child {
+    color: #7fffd4;
+}
+
+/* 10. IDENTITY EDITOR */
+
+#page-identity .identity-editor {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(150, 215, 248, 0.2),
+        rgba(55, 115, 165, 0.17) 48%,
+        rgba(7, 30, 56, 0.48)
+    );
+
+    border: 1px solid var(--identity-border);
+    border-radius: 18px;
+
+    box-shadow: var(--identity-glow);
+
+    backdrop-filter: blur(24px) saturate(155%);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+}
+
+#page-identity .identity-editor::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.08),
+        transparent 35%,
+        transparent 76%,
+        rgba(121, 217, 255, 0.05)
+    );
+}
+
+/* EDITOR HEADING */
+
+#page-identity .identity-editor .panel-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 30px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--identity-border);
+}
+
+#page-identity .identity-editor .panel-heading h2 {
+    margin: 0;
+    color: var(--identity-text);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+#page-identity .identity-editor .panel-heading span {
+    color: var(--identity-accent);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+/* 11. FORM */
+
+#page-identity #identity-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#page-identity #identity-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#page-identity #identity-form label {
+    color: #b8eaff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+#page-identity #identity-form input,
+#page-identity #identity-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 16px;
+
+    border: 1px solid rgba(166, 225, 255, 0.25);
+    border-radius: 10px;
+    outline: none;
+
+    background: linear-gradient(135deg, rgba(5, 32, 57, 0.62), rgba(10, 45, 75, 0.72));
+    color: var(--identity-text);
+
+    font: inherit;
+    font-size: 0.92rem;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+#page-identity #identity-form input::placeholder,
+#page-identity #identity-form textarea::placeholder {
+    color: #86a7c1;
+}
+
+#page-identity #identity-form input:focus,
+#page-identity #identity-form textarea:focus {
+    border-color: rgba(121, 217, 255, 0.75);
+    background: rgba(8, 37, 64, 0.9);
+    box-shadow:
+        0 0 0 3px rgba(121, 217, 255, 0.1),
+        0 0 20px rgba(121, 217, 255, 0.08);
+}
+
+#page-identity #identity-form textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* 12. IDENTITY BUTTONS */
+
+#page-identity .identity-editor .primary-button,
+#page-identity #download-id-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 20px;
+
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+#page-identity .identity-editor .primary-button {
+    color: #08243e;
+    border: 1px solid rgba(230, 251, 255, 0.9);
+    background: linear-gradient(135deg, #e0f9ff, #a5eaff 48%, #70d0f8);
+    box-shadow:
+        0 8px 24px rgba(0, 110, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+#page-identity .identity-editor .primary-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow:
+        0 12px 32px rgba(0, 110, 255, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+#page-identity #download-id-button {
+    margin-top: 14px;
+    border: 1px solid rgba(166, 225, 255, 0.32);
+    background: linear-gradient(135deg, rgba(121, 217, 255, 0.13), rgba(55, 125, 175, 0.12));
+    color: #b9efff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+#page-identity #download-id-button:hover {
+    transform: translateY(-2px);
+    border-color: var(--identity-accent);
+    background: rgba(121, 217, 255, 0.2);
+    box-shadow:
+        0 8px 22px rgba(0, 120, 190, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+#page-identity .identity-editor button:active {
+    transform: scale(0.98);
+}
+
+#page-identity .identity-editor button:focus-visible {
+    outline: 2px solid var(--identity-accent);
+    outline-offset: 4px;
+}
+
+/* 13. FONT RENDERING */
+
+#page-identity .identity-card,
+#page-identity .identity-card * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+    text-rendering: auto;
+}
+
+/* 14. RESPONSIVE */
+
+@media (max-width: 768px) {
+    #page-identity .page-container {
+        width: calc(100% - 40px);
+    }
+
+    #page-identity .identity-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    #page-identity .identity-editor {
+        padding: 22px;
+    }
+
+    #page-identity .identity-editor .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    #page-identity .identity-card {
+        aspect-ratio: 12 / 7;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    #page-identity .page-container {
+        width: calc(100% - 30px);
+    }
+}
+
+/* 15. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    #page-identity *,
+    #page-identity *::before,
+    #page-identity *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==================================================
+   KC DUELIST NETWORK
+   PAGE CANVAS — ROOT OVERLAY REMOVAL
+   Keep Inner Glass Effects
+================================================== */
+
+#page-archive::before,
+#page-live::before,
+#page-identity::before {
+    content: none !important;
+    display: none !important;
+}

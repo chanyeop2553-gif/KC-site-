@@ -1,0 +1,653 @@
+/* ========================================
+   KC INTRO SCREEN
+   DEEP KAIBA BLUE + CYAN CORE
+======================================== */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 46%,
+            rgba(0, 225, 255, 0.28) 0%,
+            rgba(0, 180, 255, 0.19) 16%,
+            rgba(0, 125, 210, 0.1) 34%,
+            transparent 58%
+        ),
+        radial-gradient(ellipse at 50% 100%, rgba(0, 170, 255, 0.13), transparent 55%),
+        radial-gradient(ellipse at 0% 50%, rgba(0, 100, 190, 0.12), transparent 42%),
+        radial-gradient(ellipse at 100% 50%, rgba(0, 100, 190, 0.12), transparent 42%),
+        linear-gradient(135deg, #020916 0%, #071a32 42%, #0b2947 50%, #07172d 65%, #020916 100%);
+
+    color: #fff;
+    overflow: hidden;
+    z-index: 9999;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+/* ========================================
+   CYAN CORE LIGHT
+======================================== */
+
+.intro-screen::before {
+    content: "";
+
+    position: absolute;
+    inset: -20%;
+
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 46%,
+            rgba(0, 230, 255, 0.18) 0%,
+            rgba(0, 190, 255, 0.09) 22%,
+            transparent 48%
+        ),
+        conic-gradient(
+            from 0deg at 50% 46%,
+            transparent 0deg,
+            rgba(0, 200, 255, 0.045) 35deg,
+            transparent 75deg,
+            rgba(0, 200, 255, 0.035) 145deg,
+            transparent 190deg,
+            rgba(0, 200, 255, 0.045) 255deg,
+            transparent 310deg
+        );
+
+    filter: blur(18px);
+}
+
+/* INTRO EXIT */
+
+.intro-screen.is-exiting {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ========================================
+   INTRO LOGO
+======================================== */
+
+.intro-logo {
+    --intro-logo-final-left: 30%;
+    --intro-logo-final-top: 50%;
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+    isolation: isolate;
+
+    z-index: 2;
+
+    opacity: 0;
+}
+
+/* LOGO SEQUENCE */
+
+.intro-screen.is-started .intro-logo {
+    animation: introLogoSequence 3s ease-in-out forwards;
+}
+
+@keyframes introLogoSequence {
+    0% {
+        top: 50%;
+        left: 50%;
+        opacity: 0;
+    }
+
+    30% {
+        top: 50%;
+        left: 50%;
+        opacity: 1;
+    }
+
+    100% {
+        top: var(--intro-logo-final-top);
+        left: var(--intro-logo-final-left);
+        opacity: 1;
+    }
+}
+
+/* CORPORATION */
+
+.intro-logo span {
+    display: block;
+
+    font-size: 12px;
+    letter-spacing: 8px;
+
+    color: #a8c9df;
+}
+
+/* ========================================
+   KC METALLIC LOGO
+======================================== */
+
+.intro-logo h1 {
+    position: relative;
+    display: inline-block;
+
+    margin: 12px 0;
+
+    font-family: "Arial Black", sans-serif;
+    font-size: clamp(100px, 13vw, 180px);
+    font-weight: 900;
+
+    line-height: 0.9;
+    letter-spacing: -10px;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #dff8ff 12%,
+        #83b8d4 25%,
+        #ffffff 38%,
+        #a5d4e9 50%,
+        #f8fdff 62%,
+        #5684a8 76%,
+        #ffffff 90%,
+        #bceeff 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-stroke: 1px rgba(220, 248, 255, 0.85);
+
+    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px rgba(0, 217, 255, 0.55))
+        drop-shadow(0 0 26px rgba(0, 160, 255, 0.35));
+}
+
+/* BLUE METALLIC EDGE */
+
+.intro-logo h1::after {
+    content: "";
+
+    position: absolute;
+
+    left: 5%;
+    right: 5%;
+    bottom: -9px;
+
+    height: 3px;
+
+    background: linear-gradient(90deg, transparent, #00aaff, #b8f5ff, #00d9ff, transparent);
+
+    box-shadow:
+        0 0 8px #00d9ff,
+        0 0 20px rgba(0, 217, 255, 0.8);
+}
+
+/* DUELIST NETWORK */
+
+.intro-logo p {
+    font-size: 14px;
+    letter-spacing: 10px;
+
+    color: #79d9ff;
+
+    text-shadow:
+        0 0 8px rgba(0, 217, 255, 0.65),
+        0 0 20px rgba(0, 170, 255, 0.35);
+}
+
+/* ========================================
+   INTRO CARD
+======================================== */
+
+.intro-card {
+    position: absolute;
+
+    top: 50%;
+    left: 72%;
+
+    width: 190px;
+
+    transform: translate(-50%, -50%);
+
+    perspective: 1000px;
+
+    z-index: 2;
+
+    opacity: 0;
+
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 15px rgba(0, 217, 255, 0.2));
+}
+
+/* CARD APPEARANCE */
+
+.intro-screen.is-started .intro-card {
+    animation: introCardAppear 1s ease 3s forwards;
+}
+
+@keyframes introCardAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   CARD INNER
+======================================== */
+
+.intro-card-inner {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 59 / 86;
+
+    transform-style: preserve-3d;
+
+    animation: introCardRotate 5s linear infinite;
+    animation-play-state: paused;
+}
+
+/* ========================================
+   CARD FRONT / BACK
+======================================== */
+
+.intro-card-front,
+.intro-card-back {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: 9px;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    background: #101827;
+
+    border: 1px solid rgba(210, 240, 255, 0.75);
+
+    box-shadow:
+        inset 0 0 2px rgba(255, 255, 255, 0.85),
+        inset 0 0 12px rgba(0, 217, 255, 0.08),
+        0 0 10px rgba(0, 217, 255, 0.2);
+}
+
+/* FRONT */
+
+.intro-card-front {
+    transform: translateZ(0.5px);
+    isolation: isolate;
+}
+
+/* BACK */
+
+.intro-card-back {
+    transform: rotateY(180deg) translateZ(0.5px);
+}
+
+/* CARD IMAGE */
+
+.intro-card-front img,
+.intro-card-back img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* ========================================
+   KC PRISM LIGHT
+======================================== */
+
+.intro-card-front::before,
+.intro-card-front::after {
+    content: "";
+
+    position: absolute;
+    inset: -65%;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+
+    will-change: transform, opacity;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* RAINBOW SPECTRUM */
+
+.intro-card-front::before {
+    z-index: 2;
+
+    background: repeating-linear-gradient(
+        115deg,
+        transparent 0%,
+        transparent 8%,
+        rgba(255, 40, 40, 0.65) 9%,
+        rgba(255, 180, 0, 0.7) 10%,
+        rgba(180, 255, 0, 0.65) 11%,
+        rgba(0, 255, 120, 0.7) 12%,
+        rgba(0, 220, 255, 0.8) 13%,
+        rgba(50, 100, 255, 0.75) 14%,
+        rgba(200, 50, 255, 0.65) 15%,
+        transparent 18%,
+        transparent 28%
+    );
+
+    opacity: 0;
+
+    mix-blend-mode: screen;
+
+    filter: saturate(1.8);
+
+    animation: kcPrismDispersion 5s linear infinite;
+}
+
+/* INTENSE RAINBOW REFRACTION */
+
+.intro-card-front::after {
+    z-index: 3;
+
+    background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(255, 0, 80, 0.25) 38%,
+        rgba(255, 220, 0, 0.45) 42%,
+        rgba(0, 255, 100, 0.5) 46%,
+        rgba(0, 220, 255, 0.65) 49%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(100, 80, 255, 0.6) 52%,
+        rgba(255, 0, 220, 0.4) 56%,
+        transparent 68%
+    );
+
+    opacity: 0;
+
+    mix-blend-mode: screen;
+
+    animation: kcPrismSweep 3.8s linear infinite;
+}
+
+/* SPECTRUM MOVEMENT */
+
+@keyframes kcPrismDispersion {
+    0% {
+        transform: translate3d(-20%, -20%, 0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.85;
+    }
+
+    90% {
+        opacity: 0.85;
+    }
+
+    100% {
+        transform: translate3d(20%, 20%, 0);
+        opacity: 0;
+    }
+}
+
+/* LIGHT REFRACTION */
+
+@keyframes kcPrismSweep {
+    0% {
+        transform: translate3d(-20%, -20%, 0);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 0.75;
+    }
+
+    88% {
+        opacity: 0.75;
+    }
+
+    100% {
+        transform: translate3d(20%, 20%, 0);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   CARD ROTATION
+======================================== */
+
+@keyframes introCardRotate {
+    from {
+        transform: rotateX(7deg) rotateZ(-3deg) rotateY(0deg);
+    }
+
+    to {
+        transform: rotateX(7deg) rotateZ(-3deg) rotateY(360deg);
+    }
+}
+
+/* ========================================
+   INTRO LOADING
+======================================== */
+
+.intro-loading-area {
+    position: absolute;
+
+    bottom: 12%;
+    left: 50%;
+
+    width: 260px;
+
+    transform: translateX(-50%);
+
+    text-align: center;
+
+    z-index: 3;
+}
+
+/* LOADING LABEL */
+
+.intro-loading-label {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 12px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: #a8c9df;
+}
+
+.intro-loading-label .loading-title {
+    color: #79d9ff;
+    font-weight: 700;
+}
+
+.intro-loading-label .loading-percent {
+    color: #e1f8ff;
+
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* PROGRESS TRACK */
+
+.intro-loading {
+    position: relative;
+
+    width: 100%;
+    height: 5px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    overflow: hidden;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(0, 217, 255, 0.25);
+
+    box-shadow:
+        0 0 10px rgba(0, 217, 255, 0.12),
+        inset 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+/* PROGRESS FILL */
+
+.intro-loading span {
+    display: block;
+
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(90deg, #087da9, #00d9ff, #b5f5ff);
+
+    border-radius: inherit;
+
+    box-shadow:
+        0 0 8px rgba(0, 217, 255, 0.8),
+        0 0 16px rgba(0, 217, 255, 0.4);
+
+    will-change: width;
+}
+
+/* LOADING STATUS */
+
+.intro-loading-status {
+    margin: 9px 0 0;
+
+    font-size: 9px;
+    letter-spacing: 4px;
+
+    color: rgba(164, 201, 223, 0.7);
+
+    text-align: center;
+}
+
+/* ========================================
+   MAIN SCREEN
+======================================== */
+
+.main-screen {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(ellipse at 50% 38%, rgba(0, 200, 255, 0.12), transparent 52%),
+        linear-gradient(135deg, #102f4b 0%, #0b263f 48%, #071727 100%);
+
+    color: #fff;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.main-screen.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    .intro-logo {
+        --intro-logo-final-left: 50%;
+        --intro-logo-final-top: 35%;
+    }
+
+    .intro-logo h1 {
+        font-size: 80px;
+    }
+
+    .intro-logo span {
+        font-size: 10px;
+        letter-spacing: 5px;
+    }
+
+    .intro-logo p {
+        font-size: 10px;
+        letter-spacing: 6px;
+    }
+
+    .intro-card {
+        top: 72%;
+        left: 50%;
+
+        width: 140px;
+    }
+
+    .intro-loading-area {
+        bottom: 8%;
+
+        width: 180px;
+    }
+
+    .intro-loading-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-screen.is-started .intro-logo {
+        animation: none;
+
+        top: var(--intro-logo-final-top);
+        left: var(--intro-logo-final-left);
+
+        opacity: 1;
+    }
+
+    .intro-screen.is-started .intro-card {
+        animation: none;
+        opacity: 1;
+    }
+
+    .intro-card-front::before,
+    .intro-card-front::after {
+        animation: none;
+    }
+}

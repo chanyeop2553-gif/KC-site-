@@ -1,0 +1,972 @@
+/* ==================================================
+   KC DUELIST NETWORK
+   KC LIVE — FINAL ICE CRYSTAL
+   Metallic Kaiba Blue / Unified Glass System
+================================================== */
+
+/* 01. DESIGN FOUNDATION */
+
+#page-live {
+    --live-accent: #79d9ff;
+    --live-accent-bright: #c8f3ff;
+    --live-accent-soft: rgba(121, 217, 255, 0.15);
+    --live-border: rgba(166, 225, 255, 0.25);
+    --live-border-hover: rgba(190, 237, 255, 0.52);
+    --live-panel: rgba(70, 135, 185, 0.16);
+    --live-panel-light: rgba(145, 210, 245, 0.14);
+    --live-text: #effaff;
+    --live-muted: #a0bdd3;
+
+    position: relative;
+    isolation: isolate;
+    color: var(--live-text);
+
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(100, 195, 245, 0.22), transparent 45%),
+        radial-gradient(ellipse at 90% 85%, rgba(0, 217, 255, 0.12), transparent 45%),
+        linear-gradient(135deg, #19466f 0%, #12365c 48%, #081e38 100%);
+
+    padding-bottom: 48px;
+}
+
+#page-live::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.05),
+        transparent 34%,
+        transparent 72%,
+        rgba(121, 217, 255, 0.05)
+    );
+}
+
+/* 02. PAGE CONTAINER */
+
+#page-live .page-container {
+    position: relative;
+    width: min(100% - 80px, 1440px);
+    margin-inline: auto;
+}
+
+/* 03. CONTENT */
+
+#page-live .live-content {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    margin-top: 50px;
+}
+
+/* 04. LIVE HEADER */
+
+#page-live .live-header {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 34px 38px;
+
+    background:
+        radial-gradient(circle at 100% 0%, rgba(121, 217, 255, 0.16), transparent 45%),
+        linear-gradient(
+            145deg,
+            rgba(150, 215, 248, 0.2),
+            rgba(25, 70, 110, 0.3) 55%,
+            rgba(7, 30, 56, 0.48)
+        );
+
+    border: 1px solid var(--live-border);
+    border-radius: 18px;
+
+    backdrop-filter: blur(24px) saturate(155%);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+
+    box-shadow:
+        0 16px 38px rgba(0, 14, 34, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+#page-live .live-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.09),
+        transparent 36%,
+        transparent 75%,
+        rgba(121, 217, 255, 0.06)
+    );
+}
+
+#page-live .live-header-info {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#page-live .live-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--live-accent);
+}
+
+#page-live .live-status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--live-accent-bright);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(121, 217, 255, 0.8);
+    animation: liveStatusPulse 2s ease-in-out infinite;
+}
+
+#page-live .live-header h2 {
+    margin: 0;
+    color: #f3fbff;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#page-live .live-header h2 span {
+    color: var(--live-accent);
+}
+
+#page-live .live-header p {
+    margin: 0;
+    color: var(--live-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 05. FILTER */
+
+#page-live .live-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(166, 225, 255, 0.2);
+}
+
+#page-live .live-filter-button {
+    padding: 11px 18px;
+    background: rgba(145, 210, 245, 0.07);
+    border: 1px solid rgba(166, 225, 255, 0.2);
+    border-radius: 8px;
+    color: var(--live-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#page-live .live-filter-button:hover {
+    color: #f4fbff;
+    border-color: var(--live-border-hover);
+    background: rgba(121, 217, 255, 0.13);
+}
+
+#page-live .live-filter-button.active {
+    color: #e9faff;
+    background: linear-gradient(135deg, rgba(121, 217, 255, 0.24), rgba(60, 145, 195, 0.2));
+    border-color: var(--live-border-hover);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 0 16px rgba(121, 217, 255, 0.08);
+}
+
+/* 06. PARODY LIST */
+
+#page-live .live-parody-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* 07. PARODY CARD */
+
+#page-live .live-parody-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(145, 205, 240, 0.2),
+        rgba(55, 115, 165, 0.17) 48%,
+        rgba(7, 30, 56, 0.48)
+    );
+
+    border: 1px solid var(--live-border);
+    border-radius: 16px;
+
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+
+    box-shadow:
+        0 12px 32px rgba(0, 14, 34, 0.17),
+        inset 0 1px 0 rgba(255, 255, 255, 0.17);
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+#page-live .live-parody-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--live-accent), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+#page-live .live-parody-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.08),
+        transparent 34%,
+        transparent 75%,
+        rgba(121, 217, 255, 0.05)
+    );
+}
+
+#page-live .live-parody-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--live-border-hover);
+    box-shadow:
+        0 18px 42px rgba(0, 13, 32, 0.22),
+        0 0 24px rgba(121, 217, 255, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    background: linear-gradient(
+        145deg,
+        rgba(165, 220, 250, 0.24),
+        rgba(65, 130, 180, 0.2) 48%,
+        rgba(7, 30, 56, 0.52)
+    );
+}
+
+#page-live .live-parody-card:hover::before {
+    opacity: 1;
+}
+
+#page-live .live-parody-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+#page-live .live-parody-category {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 7px 10px;
+    background: rgba(121, 217, 255, 0.13);
+    border: 1px solid rgba(166, 225, 255, 0.28);
+    border-radius: 5px;
+    color: #b7edff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+#page-live .live-parody-number {
+    color: rgba(190, 220, 240, 0.65);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#page-live .live-parody-card h3 {
+    margin: 0 0 15px;
+    color: #f4fbff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.5px;
+    transition: color 0.3s ease;
+}
+
+#page-live .live-parody-card:hover h3 {
+    color: #b9efff;
+}
+
+#page-live .live-parody-description {
+    flex: 1;
+    margin: 0;
+    color: #bfd8e9;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+#page-live .live-parody-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(166, 225, 255, 0.18);
+}
+
+#page-live .live-parody-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #9bb8d0;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+#page-live .live-parody-meta i {
+    color: var(--live-accent);
+    font-size: 11px;
+}
+
+/* READ BUTTON */
+
+#page-live .live-parody-open {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px 17px;
+
+    background: linear-gradient(135deg, rgba(121, 217, 255, 0.13), rgba(60, 130, 175, 0.12));
+    border: 1px solid rgba(166, 225, 255, 0.27);
+    border-radius: 8px;
+
+    color: #b9efff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#page-live .live-parody-open i {
+    transition: transform 0.3s ease;
+}
+
+#page-live .live-parody-open:hover {
+    background: rgba(121, 217, 255, 0.2);
+    border-color: var(--live-border-hover);
+    box-shadow: 0 5px 18px rgba(121, 217, 255, 0.08);
+}
+
+#page-live .live-parody-open:hover i {
+    transform: translateX(5px);
+}
+
+/* 08. PARODY VIEWER */
+
+#page-live .live-parody-viewer {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    animation: liveViewerEnter 0.45s ease both;
+}
+
+#page-live .live-viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--live-border);
+}
+
+#page-live .live-viewer-label {
+    color: #aac8df;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#page-live .live-viewer-content {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(25px, 5vw, 55px);
+
+    background:
+        radial-gradient(circle at 0% 0%, rgba(121, 217, 255, 0.15), transparent 40%),
+        linear-gradient(
+            145deg,
+            rgba(140, 205, 240, 0.2),
+            rgba(30, 80, 125, 0.2) 48%,
+            rgba(6, 29, 55, 0.5)
+        );
+
+    border: 1px solid var(--live-border);
+    border-radius: 18px;
+
+    backdrop-filter: blur(25px) saturate(155%);
+    -webkit-backdrop-filter: blur(25px) saturate(155%);
+
+    box-shadow:
+        0 18px 42px rgba(0, 12, 30, 0.19),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#page-live .live-viewer-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.08),
+        transparent 34%,
+        transparent 76%,
+        rgba(121, 217, 255, 0.05)
+    );
+}
+
+#page-live #live-viewer-category {
+    margin-bottom: 20px;
+}
+
+#page-live #live-viewer-title {
+    margin: 0 0 35px;
+    color: #f3fbff;
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+/* DIALOGUE */
+
+#page-live .live-viewer-dialogue {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#page-live .live-dialogue-line {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 24px;
+
+    background: linear-gradient(135deg, rgba(145, 210, 245, 0.1), rgba(40, 95, 140, 0.13));
+    border: 1px solid rgba(166, 225, 255, 0.17);
+    border-left: 3px solid rgba(121, 217, 255, 0.55);
+    border-radius: 0 10px 10px 0;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+#page-live .live-dialogue-line:hover {
+    background: rgba(121, 217, 255, 0.12);
+    border-left-color: var(--live-accent);
+    transform: translateX(3px);
+}
+
+#page-live .live-dialogue-character {
+    color: #a8eaff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#page-live .live-dialogue-text {
+    margin: 0;
+    color: #e0eff9;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* NARRATION */
+
+#page-live .live-dialogue-line.live-dialogue-narration {
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+    padding: 18px 24px;
+    background: rgba(121, 217, 255, 0.07);
+    border: 1px dashed rgba(166, 225, 255, 0.3);
+    border-radius: 12px;
+    text-align: center;
+}
+
+#page-live .live-dialogue-narration .live-dialogue-character {
+    opacity: 0.7;
+}
+
+#page-live .live-dialogue-narration .live-dialogue-text {
+    color: rgba(220, 238, 250, 0.82);
+    font-style: italic;
+}
+
+/* 09. PARODY EDITOR */
+
+#page-live .live-parody-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    animation: liveViewerEnter 0.45s ease both;
+}
+
+#page-live .live-editor-header {
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--live-border);
+}
+
+#page-live .live-editor-label {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--live-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+#page-live .live-editor-header h2 {
+    margin: 0 0 12px;
+    color: #f3fbff;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#page-live .live-editor-header h2 span {
+    color: var(--live-accent);
+}
+
+#page-live .live-editor-header p {
+    margin: 0;
+    color: var(--live-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FORM */
+
+#page-live #live-parody-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: clamp(22px, 4vw, 40px);
+
+    background: linear-gradient(
+        145deg,
+        rgba(145, 205, 240, 0.18),
+        rgba(45, 105, 155, 0.15) 50%,
+        rgba(7, 30, 56, 0.46)
+    );
+
+    border: 1px solid var(--live-border);
+    border-radius: 16px;
+
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+
+    box-shadow:
+        0 14px 34px rgba(0, 14, 34, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.17);
+}
+
+#page-live .live-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#page-live .live-form-group label {
+    color: #b8eaff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#page-live .live-form-group input,
+#page-live .live-form-group select,
+#page-live .live-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 15px 17px;
+
+    background: linear-gradient(135deg, rgba(5, 32, 57, 0.62), rgba(10, 45, 75, 0.72));
+    border: 1px solid rgba(166, 225, 255, 0.24);
+    border-radius: 9px;
+
+    color: var(--live-text);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.8;
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+#page-live .live-form-group input::placeholder,
+#page-live .live-form-group textarea::placeholder {
+    color: rgba(165, 195, 218, 0.55);
+}
+
+#page-live .live-form-group input:focus,
+#page-live .live-form-group select:focus,
+#page-live .live-form-group textarea:focus {
+    background: rgba(8, 39, 67, 0.9);
+    border-color: rgba(121, 217, 255, 0.72);
+    box-shadow:
+        0 0 0 3px rgba(121, 217, 255, 0.09),
+        0 0 18px rgba(121, 217, 255, 0.07);
+}
+
+#page-live .live-form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#page-live #live-parody-script {
+    min-height: 300px;
+    font-family: inherit;
+    line-height: 2;
+}
+
+#page-live .live-form-group select {
+    cursor: pointer;
+}
+
+#page-live .live-form-group select option {
+    background: #0c2946;
+    color: #edf8ff;
+}
+
+/* EDITOR ACTIONS */
+
+#page-live .live-editor-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 10px;
+}
+
+/* 10. BUTTONS */
+
+#page-live .primary-button,
+#page-live .secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        color 0.3s ease;
+}
+
+#page-live .primary-button {
+    color: #08243e;
+    background: linear-gradient(135deg, #e0f9ff, #a5eaff 48%, #70d0f8);
+    border: 1px solid rgba(230, 251, 255, 0.9);
+    box-shadow:
+        0 6px 20px rgba(66, 185, 239, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+#page-live .primary-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow:
+        0 9px 26px rgba(66, 185, 239, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+#page-live .secondary-button {
+    color: #c0d9eb;
+    background: rgba(145, 195, 230, 0.1);
+    border: 1px solid rgba(166, 225, 255, 0.25);
+}
+
+#page-live .secondary-button:hover {
+    color: #fff;
+    background: rgba(121, 217, 255, 0.16);
+    border-color: var(--live-border-hover);
+}
+
+/* DELETE BUTTON — moved from archive.css */
+
+#page-live .live-parody-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+
+    color: #ffb6c0;
+    background: rgba(255, 90, 110, 0.09);
+    border: 1px solid rgba(255, 150, 165, 0.3);
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+#page-live .live-parody-delete:hover {
+    color: #fff;
+    background: rgba(220, 65, 85, 0.82);
+    border-color: rgba(255, 180, 190, 0.8);
+    box-shadow: 0 0 20px rgba(255, 75, 95, 0.25);
+    transform: translateY(-2px);
+}
+
+#page-live .live-parody-delete:active {
+    transform: translateY(0);
+}
+
+#page-live .live-parody-delete:focus-visible {
+    outline: 2px solid #ffabb5;
+    outline-offset: 4px;
+}
+
+/* 11. EMPTY / HIDDEN */
+
+#page-live .live-empty-state {
+    grid-column: 1 / -1;
+    padding: 60px 25px;
+    background: rgba(110, 175, 215, 0.1);
+    border: 1px dashed rgba(166, 225, 255, 0.3);
+    border-radius: 12px;
+    color: #a6c3d9;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#page-live .hidden {
+    display: none !important;
+}
+
+/* 12. ANIMATIONS */
+
+@keyframes liveStatusPulse {
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 12px rgba(121, 217, 255, 0.8);
+    }
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 4px rgba(121, 217, 255, 0.3);
+    }
+}
+
+@keyframes liveViewerEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 13. RESPONSIVE */
+
+@media (max-width: 1024px) {
+    #page-live .live-parody-list {
+        grid-template-columns: 1fr;
+    }
+
+    #page-live .live-header {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    #page-live .page-container {
+        width: calc(100% - 40px);
+    }
+
+    #page-live .live-content {
+        gap: 25px;
+        margin-top: 35px;
+    }
+
+    #page-live .live-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        padding: 25px;
+    }
+
+    #page-live .live-header > .primary-button {
+        width: 100%;
+    }
+
+    #page-live .live-filter {
+        gap: 8px;
+    }
+
+    #page-live .live-filter-button {
+        padding: 10px 13px;
+        font-size: 9px;
+    }
+
+    #page-live .live-parody-card {
+        padding: 24px;
+    }
+
+    #page-live .live-parody-card h3 {
+        font-size: 20px;
+    }
+
+    #page-live .live-viewer-content {
+        padding: 25px 20px;
+    }
+
+    #page-live .live-dialogue-line {
+        padding: 17px;
+    }
+
+    #page-live #live-parody-form {
+        padding: 22px 18px;
+    }
+
+    #page-live .live-editor-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    #page-live .live-editor-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    #page-live .page-container {
+        width: calc(100% - 30px);
+    }
+
+    #page-live .live-parody-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #page-live .live-parody-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #page-live .live-parody-card h3 {
+        font-size: 18px;
+    }
+
+    #page-live .live-header h2 {
+        font-size: 27px;
+    }
+
+    #page-live .live-editor-header h2 {
+        font-size: 25px;
+    }
+
+    #page-live .live-dialogue-text {
+        font-size: 13px;
+    }
+}
+
+/* 14. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    #page-live *,
+    #page-live *::before,
+    #page-live *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==================================================
+   KC DUELIST NETWORK
+   PAGE CANVAS — ROOT OVERLAY REMOVAL
+   Keep Inner Glass Effects
+================================================== */
+
+#page-archive::before,
+#page-live::before,
+#page-identity::before {
+    content: none !important;
+    display: none !important;
+}
