@@ -283,25 +283,35 @@ function getCategoryLabel(category) {
 }
 
 function getParodyTitle(parody) {
-    if (parody.customized) {
-        return parody.title;
-    }
-
     const titleKey = DEFAULT_TITLE_KEYS[parody.id];
 
-    return titleKey ? t(titleKey) : parody.title;
+    if (titleKey) {
+        const defaultParody = defaultParodies.find(
+            (item) => String(item.id) === String(parody.id),
+        );
+
+        if (parody.title === defaultParody?.title) {
+            return t(titleKey);
+        }
+    }
+
+    return parody.title;
 }
 
 function getParodyDescription(parody) {
-    if (parody.customized) {
-        return parody.description || t("noDescriptionAvailable");
-    }
-
     const defaultKeys = DEFAULT_PARODY_KEYS[parody.id];
 
-    return defaultKeys
-        ? t(defaultKeys.description)
-        : parody.description || t("noDescriptionAvailable");
+    if (defaultKeys) {
+        const defaultParody = defaultParodies.find(
+            (item) => String(item.id) === String(parody.id),
+        );
+
+        if (parody.description === defaultParody?.description) {
+            return t(defaultKeys.description);
+        }
+    }
+
+    return parody.description || t("noDescriptionAvailable");
 }
 
 function getParodyCharacters(parody) {
