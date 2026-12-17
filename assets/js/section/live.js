@@ -1,9 +1,7 @@
-```javascript
 /* ========================================
    KC LIVE - PARODY ARCHIVE SYSTEM
 ======================================== */
-
-import { t, getCurrentLanguage } from "../language/language.js";
+import { t } from "../language/language.js";
 
 const STORAGE_KEY = "kc-live-parodies";
 
@@ -80,7 +78,7 @@ const defaultParodies = [
 
 시청자들: 어쨌든 일개 게임 회사가 행정업무에 개입한단 소리잖아?
 
-카이바: 그래 확실히 말이 안될 순 있지. 하지만 이 만화가 탄생한 일본은 현재는 자신의 신분을 증명할려면 마이넘버 카드라는 게 있지만 내가 나오던 2016년 <유희왕 - 더 사크사이드 오브 디멘션즈> 때는 그 제도가 막 도입되어서 효과가 미미하던 시절이었어, 그래서 당시에는 여권이나, 운전면허 같은 공식 자료가 필요한데 여행도 못 가고 운전도 안 해봤다면 자신의 이름과 주소가 기록된 공과금 납부서를 떼야 하는데 도장도 3개 이상 승인받고 자동화가 아닌 수기로 이뤄지기에 엄청나게 오래걸리지. 근데 아무 카드 40장으로 이뤄진 덱 하나만 등록하면 너무나도 쉽게 자신의 신분을 증명하고 향후 우리 회사의 상품을 구매해주는 고객에게 우선적으로 행정 업무는 물론 추가 복지 혜택도 주는데 그게 어디가 이상하단거지?
+카이바: 그래 확실히 말이 안될 순 있지. 하지만 이 만화가 탄생한 일본은 현재는 자신의 신분을 증명할려면 마이넘버 카드라는 게 있지만 내가 나오던 2016년 <유희왕 - 더 다크사이드 오브 디멘션즈> 때는 그 제도가 막 도입되어서 효과가 미미하던 시절이었어, 그래서 당시에는 여권이나, 운전면허 같은 공식 자료가 필요한데 여행도 못 가고 운전도 안 해봤다면 자신의 이름과 주소가 기록된 공과금 납부서를 떼야 하는데 도장도 3개 이상 승인받고 자동화가 아닌 수기로 이뤄지기에 엄청나게 오래걸리지. 근데 아무 카드 40장으로 이뤄진 덱 하나만 등록하면 너무나도 쉽게 자신의 신분을 증명하고 향후 우리 회사의 상품을 구매해주는 고객에게 우선적으로 행정 업무는 물론 추가 복지 혜택도 주는데 그게 어디가 이상하단거지?
 
 시청자들: 이런 ㅆㅂ 존나게 혁신적인 시스템이잖아?
 `,
@@ -133,7 +131,7 @@ const defaultParodies = [
 
 시청자들: 아무튼 슬슬 얘기해주지 않겠어? 왜 아르마딜로(?)에 듀얼 타워를 설치했다가 폭파한 건데?
 
-카이바: 아르마딜로가 아니라 알카트라즈겠지. 사실 알카트라즈는 카이바 코퍼레이션이 원래 군수 산업을 위해 설치한 섬이었지. 하지만 폐막식으로 굳이 알카트라즈를 듀얼 타워와 함께 폭파한 후에 카이바 코퍼레이션의 사장인 내가 푸른 눈의 백룡의 모습을 한 제트기를 타고 돌아가는 엔딩은 카이바 코퍼레이션이 완벽히 군수 산업을 접고, 게임 어뮤즈먼트 산업으로 완전히 전향했음을 배틀시티라는 이벤트를 이용해 전세계적으로 포부로는 전우주에까지 선언하는 연출이었지. 또한 2024년 파리 올림픽 폐막식에 톰 크루즈가 와이어를 타고 내려온 폐막식처럼 전두엽을 자극하는 임팩트 있는 폐막을 하면 "저 회사는 돈만 있음 저런 폐막식도 하는군?"을 뇌리에 각인시켜줘야 향후 투자자들이 우리 회사에 투자하는 걸 더 긍정적으로 검토할 수 있지 않겠나?
+카이바: 아르마딜로가 아니라 알카트라즈겠지. 사실 알카트라즈는 카이바 코퍼레이션이 원래 군수 산업을 위해 설치한 섬이었지. 하지만 폐막식으로 굳이 알카트라즈를 듀얼 타워와 함께 폭파한 후에 카이바 코퍼레이션의 사장인 내가 푸른 눈의 백룡의 모습을 한 제트기를 타고 돌아가는 엔딩은 카이바 코퍼레이션이 완벽히 군수 산업을 접고, 게임 어뮤즈먼트 산업으로 완전히 전향했음을 배틀시티라는 이벤트를 이용해 전세계적으로 포부로는 전우주에까지 선언하는 연출이었지. 또한 2024년 파리 올림픽 폐막식에 톰 크루즈가 와이어를 타고 내려온 폐막식처럼 전두엽을 자극하는 임팩트 있는 페막을 하면 "저 회사는 돈만 있음 저런 폐막식도 하는군?"을 뇌리에 각인시켜줘야 향후 투자자들이 우리 회사에 투자하는 걸 더 긍정적으로 검토할 수 있지 않겠나?
 
 시청자들: 이런 ㅆㅂ 역시 폭발은 예술이었잖아? Oh, it's an art~!
 `,
@@ -168,139 +166,11 @@ const defaultParodies = [
 ];
 
 /* ========================================
-   LANGUAGE HELPERS
-======================================== */
-
-function getLanguage() {
-    return getCurrentLanguage() === "ko" ? "ko" : "en";
-}
-
-function isKoreanLanguage() {
-    return getLanguage() === "ko";
-}
-
-function getEditButtonLabel() {
-    return isKoreanLanguage() ? "수정" : "EDIT";
-}
-
-function getSaveChangesLabel() {
-    return isKoreanLanguage() ? "수정 사항 저장" : "SAVE CHANGES";
-}
-
-/* ========================================
-   DEFAULT CONTENT
-======================================== */
-
-function getDefaultLocalizedContent(parody, language = getLanguage()) {
-    const titleKey = DEFAULT_TITLE_KEYS[parody.id];
-    const contentKeys = DEFAULT_PARODY_KEYS[parody.id];
-
-    if (!titleKey || !contentKeys) {
-        return {
-            title: parody.title || "",
-            description: parody.description || "",
-            characters: parody.characters || "",
-        };
-    }
-
-    return {
-        title: t(titleKey),
-        description: t(contentKeys.description),
-        characters: t(contentKeys.characters),
-    };
-}
-
-function getLocalizedContent(parody, language = getLanguage()) {
-    const fallback = getDefaultLocalizedContent(parody, language);
-
-    if (!isDefaultParody(parody)) {
-        return {
-            title: parody.title || "",
-            description: parody.description || "",
-            characters: parody.characters || "",
-        };
-    }
-
-    if (!parody.customized) {
-        return fallback;
-    }
-
-    const localized = parody.localizedContent?.[language];
-
-    return {
-        title: localized?.title ?? fallback.title,
-        description: localized?.description ?? fallback.description,
-        characters: localized?.characters ?? fallback.characters,
-    };
-}
-
-/* ========================================
-   CATEGORY HELPERS
-======================================== */
-
-function getCategoryLabel(category) {
-    const translationKey = CATEGORY_LABELS[category];
-
-    return translationKey ? t(translationKey) : t("parody");
-}
-
-function getParodyTitle(parody) {
-    return getLocalizedContent(parody).title;
-}
-
-function getParodyDescription(parody) {
-    return getLocalizedContent(parody).description || t("noDescriptionAvailable");
-}
-
-function getParodyCharacters(parody) {
-    return getLocalizedContent(parody).characters || t("unknownCharacters");
-}
-
-/* ========================================
    STORAGE
 ======================================== */
 
 function isDefaultParody(parody) {
     return Boolean(DEFAULT_TITLE_KEYS[parody.id]);
-}
-
-function migrateDefaultParody(parody) {
-    if (!parody.customized || !isDefaultParody(parody)) {
-        return { ...parody };
-    }
-
-    if (parody.localizedContent?.en && parody.localizedContent?.ko) {
-        return { ...parody };
-    }
-
-    const currentLanguage = getLanguage();
-    const defaultEn = getDefaultLocalizedContent(parody, "en");
-    const defaultKo = getDefaultLocalizedContent(parody, "ko");
-
-    const existingLocalized = parody.localizedContent || {};
-
-    const migrated = {
-        en: {
-            ...defaultEn,
-            ...(existingLocalized.en || {}),
-        },
-        ko: {
-            ...defaultKo,
-            ...(existingLocalized.ko || {}),
-        },
-    };
-
-    // 기존 수정 데이터는 현재 언어에 보존
-    migrated[currentLanguage] = {
-        title: parody.title ?? migrated[currentLanguage].title,
-        description: parody.description ?? migrated[currentLanguage].description,
-        characters: parody.characters ?? migrated[currentLanguage].characters,
-    };
-
-    return {
-        ...parody,
-        localizedContent: migrated,
-    };
 }
 
 function loadParodies() {
@@ -314,10 +184,7 @@ function loadParodies() {
                 const savedDefaults = new Map(
                     parsed
                         .filter((item) => item.customized === true)
-                        .map((item) => [
-                            String(item.id),
-                            migrateDefaultParody(item),
-                        ]),
+                        .map((item) => [String(item.id), item]),
                 );
 
                 const userParodies = parsed
@@ -328,8 +195,8 @@ function loadParodies() {
                             item.category === "kaiba"
                                 ? "character"
                                 : item.category === "5ds"
-                                  ? "series"
-                                  : item.category,
+                                    ? "series"
+                                    : item.category,
                     }));
 
                 const mergedDefaults = defaultParodies.map((defaultParody) => {
@@ -381,6 +248,70 @@ function showToast(message) {
     }
 
     console.log(`[KC LIVE] ${message}`);
+}
+
+/* ========================================
+   LANGUAGE HELPERS
+======================================== */
+
+function isKoreanLanguage() {
+    try {
+        const language = localStorage.getItem("kc-language");
+
+        return language === "ko" || document.documentElement.lang === "ko";
+    } catch {
+        return document.documentElement.lang === "ko";
+    }
+}
+
+function getEditButtonLabel() {
+    return isKoreanLanguage() ? "수정" : "EDIT";
+}
+
+function getSaveChangesLabel() {
+    return isKoreanLanguage() ? "수정 사항 저장" : "SAVE CHANGES";
+}
+
+/* ========================================
+   CATEGORY HELPERS
+======================================== */
+
+function getCategoryLabel(category) {
+    const translationKey = CATEGORY_LABELS[category];
+
+    return translationKey ? t(translationKey) : t("parody");
+}
+
+function getParodyTitle(parody) {
+    if (parody.customized) {
+        return parody.title;
+    }
+
+    const titleKey = DEFAULT_TITLE_KEYS[parody.id];
+
+    return titleKey ? t(titleKey) : parody.title;
+}
+
+function getParodyDescription(parody) {
+    if (parody.customized) {
+        return parody.description || t("noDescriptionAvailable");
+    }
+
+    const defaultKeys = DEFAULT_PARODY_KEYS[parody.id];
+
+    return defaultKeys
+        ? t(defaultKeys.description)
+        : parody.description || t("noDescriptionAvailable");
+}
+
+function getParodyCharacters(parody) {
+    if (parody.customized) {
+        return parody.characters || t("unknownCharacters");
+    }
+
+    const defaultKeys = DEFAULT_PARODY_KEYS[parody.id];
+
+    return defaultKeys ? t(defaultKeys.characters) : parody.characters || t("unknownCharacters");
 }
 
 /* ========================================
@@ -493,6 +424,7 @@ function createViewerEditButton(page) {
     }
 
     editButton = document.createElement("button");
+
     editButton.type = "button";
     editButton.id = "live-viewer-edit";
     editButton.className = "secondary-button live-parody-edit";
@@ -532,10 +464,11 @@ function updateEditorMode(page) {
     const headingFirst = heading?.querySelector('[data-i18n="create"]');
 
     const submitButton = page.querySelector('#live-parody-form button[type="submit"] span');
+
     const submitIcon = page.querySelector('#live-parody-form button[type="submit"] i');
 
     if (headingFirst) {
-        headingFirst.textContent = isEditing ? "EDIT" : t("create");
+        headingFirst.textContent = isEditing ? (isKoreanLanguage() ? "EDIT" : "EDIT") : t("create");
     }
 
     if (submitButton) {
@@ -543,9 +476,7 @@ function updateEditorMode(page) {
     }
 
     if (submitIcon) {
-        submitIcon.className = isEditing
-            ? "fa-solid fa-floppy-disk"
-            : "fa-solid fa-paper-plane";
+        submitIcon.className = isEditing ? "fa-solid fa-floppy-disk" : "fa-solid fa-paper-plane";
     }
 }
 
@@ -555,6 +486,7 @@ function updateEditorMode(page) {
 
 function createParodyCard(parody, index) {
     const article = document.createElement("article");
+
     article.className = "live-parody-card";
     article.dataset.liveCategory = parody.category;
 
@@ -571,13 +503,16 @@ function createParodyCard(parody, index) {
 
     header.append(category, number);
 
+    /* TITLE */
     const title = document.createElement("h3");
     title.textContent = getParodyTitle(parody);
 
+    /* DESCRIPTION */
     const description = document.createElement("p");
     description.className = "live-parody-description";
     description.textContent = getParodyDescription(parody);
 
+    /* META */
     const meta = document.createElement("div");
     meta.className = "live-parody-meta";
 
@@ -586,10 +521,9 @@ function createParodyCard(parody, index) {
     const usersIcon = document.createElement("i");
     usersIcon.className = "fa-solid fa-users";
 
-    characters.append(
-        usersIcon,
-        document.createTextNode(` ${getParodyCharacters(parody)}`),
-    );
+    const characterText = getParodyCharacters(parody);
+
+    characters.append(usersIcon, document.createTextNode(` ${characterText}`));
 
     const scriptMeta = document.createElement("span");
 
@@ -600,7 +534,9 @@ function createParodyCard(parody, index) {
 
     meta.append(characters, scriptMeta);
 
+    /* READ BUTTON */
     const openButton = document.createElement("button");
+
     openButton.type = "button";
     openButton.className = "live-parody-open";
     openButton.dataset.liveParody = parody.id;
@@ -613,6 +549,7 @@ function createParodyCard(parody, index) {
 
     openButton.append(buttonText, arrow);
 
+    /* DELETE BUTTON */
     if (!isDefaultParody(parody)) {
         const deleteButton = document.createElement("button");
 
@@ -628,6 +565,7 @@ function createParodyCard(parody, index) {
         deleteText.textContent = t("deleteParody");
 
         deleteButton.append(deleteIcon, deleteText);
+
         article.append(deleteButton);
     }
 
@@ -641,9 +579,9 @@ function createParodyCard(parody, index) {
 ======================================== */
 
 function deleteParody(page, parodyId) {
-    const parodyIndex = parodies.findIndex(
-        (item) => String(item.id) === String(parodyId),
-    );
+    console.log("[KC LIVE] Delete clicked:", parodyId);
+
+    const parodyIndex = parodies.findIndex((item) => String(item.id) === String(parodyId));
 
     if (parodyIndex === -1) {
         showToast(t("parodyNotFound"));
@@ -652,9 +590,13 @@ function deleteParody(page, parodyId) {
 
     const parody = parodies[parodyIndex];
 
-    if (isDefaultParody(parody)) return;
+    if (isDefaultParody(parody)) {
+        return;
+    }
 
-    if (!window.confirm(t("confirmDeleteParody"))) return;
+    const confirmed = window.confirm(t("confirmDeleteParody"));
+
+    if (!confirmed) return;
 
     const deletedParody = parodies.splice(parodyIndex, 1)[0];
 
@@ -668,6 +610,7 @@ function deleteParody(page, parodyId) {
     }
 
     renderParodies(page);
+
     showToast(t("parodyDeleted"));
 }
 
@@ -683,7 +626,9 @@ function renderParodies(page) {
     list.innerHTML = "";
 
     const filteredParodies = parodies.filter((parody) => {
-        if (activeFilter === PARODY_CATEGORIES.ALL) return true;
+        if (activeFilter === PARODY_CATEGORIES.ALL) {
+            return true;
+        }
 
         if (activeFilter === PARODY_CATEGORIES.DUELIST) {
             return parody.category !== PARODY_CATEGORIES.OTHER;
@@ -694,8 +639,10 @@ function renderParodies(page) {
 
     if (filteredParodies.length === 0) {
         const emptyState = document.createElement("div");
+
         emptyState.className = "live-empty-state";
         emptyState.textContent = t("noParodiesFound");
+
         list.appendChild(emptyState);
         return;
     }
@@ -710,9 +657,7 @@ function renderParodies(page) {
 ======================================== */
 
 function openParody(page, parodyId) {
-    const parody = parodies.find(
-        (item) => String(item.id) === String(parodyId),
-    );
+    const parody = parodies.find((item) => String(item.id) === String(parodyId));
 
     if (!parody) {
         showToast(t("parodyNotFound"));
@@ -735,7 +680,9 @@ function openParody(page, parodyId) {
     titleElement.textContent = getParodyTitle(parody);
     dialogueElement.innerHTML = "";
 
-    parseScript(parody.script).forEach((line) => {
+    const dialogueLines = parseScript(parody.script);
+
+    dialogueLines.forEach((line) => {
         const dialogueItem = document.createElement("div");
         dialogueItem.className = "live-dialogue-line";
 
@@ -750,7 +697,9 @@ function openParody(page, parodyId) {
         const dialogue = document.createElement("p");
         dialogue.className = "live-dialogue-text";
 
-        line.dialogue.split(/(?<=[.!?])\s+/).forEach((sentence, index) => {
+        const sentences = line.dialogue.split(/(?<=[.!?])\s+/);
+
+        sentences.forEach((sentence, index) => {
             if (index > 0) {
                 dialogue.appendChild(document.createElement("br"));
             }
@@ -775,7 +724,9 @@ function openParody(page, parodyId) {
 function resetEditor(page) {
     const form = page.querySelector("#live-parody-form");
 
-    if (form) form.reset();
+    if (form) {
+        form.reset();
+    }
 
     editingParodyId = null;
     updateEditorMode(page);
@@ -783,6 +734,7 @@ function resetEditor(page) {
 
 function openEditor(page) {
     resetEditor(page);
+
     currentParodyId = null;
 
     updateEditorMode(page);
@@ -790,9 +742,7 @@ function openEditor(page) {
 }
 
 function openEditEditor(page, parodyId) {
-    const parody = parodies.find(
-        (item) => String(item.id) === String(parodyId),
-    );
+    const parody = parodies.find((item) => String(item.id) === String(parodyId));
 
     if (!parody) {
         showToast(t("parodyNotFound"));
@@ -810,15 +760,13 @@ function openEditEditor(page, parodyId) {
         return;
     }
 
-    const localized = getLocalizedContent(parody);
-
     editingParodyId = parody.id;
     currentParodyId = parody.id;
 
-    titleInput.value = localized.title;
+    titleInput.value = parody.title || "";
     categoryInput.value = parody.category || "other";
-    charactersInput.value = localized.characters;
-    descriptionInput.value = localized.description;
+    charactersInput.value = parody.characters || "";
+    descriptionInput.value = parody.description || "";
     scriptInput.value = parody.script || "";
 
     updateEditorMode(page);
@@ -880,34 +828,15 @@ function handleParodySubmit(page, event) {
 
         const previousParody = { ...parodies[parodyIndex] };
 
-        if (isDefaultParody(previousParody)) {
-            const migrated = migrateDefaultParody(previousParody);
-            const language = getLanguage();
-
-            parodies[parodyIndex] = {
-                ...migrated,
-                localizedContent: {
-                    ...migrated.localizedContent,
-                    [language]: {
-                        title,
-                        description,
-                        characters,
-                    },
-                },
-                category,
-                script,
-                customized: true,
-            };
-        } else {
-            parodies[parodyIndex] = {
-                ...previousParody,
-                title,
-                category,
-                characters,
-                description,
-                script,
-            };
-        }
+        parodies[parodyIndex] = {
+            ...previousParody,
+            title,
+            category,
+            characters,
+            description,
+            script,
+            customized: isDefaultParody(previousParody) ? true : previousParody.customized,
+        };
 
         if (!saveParodies()) {
             parodies[parodyIndex] = previousParody;
@@ -919,11 +848,7 @@ function handleParodySubmit(page, event) {
         resetEditor(page);
         renderParodies(page);
 
-        showToast(
-            isKoreanLanguage()
-                ? "패러디가 수정되었습니다."
-                : "Parody updated.",
-        );
+        showToast(isKoreanLanguage() ? "패러디가 수정되었습니다." : "Parody updated.");
 
         openParody(page, updatedId);
         return;
@@ -954,6 +879,7 @@ function handleParodySubmit(page, event) {
     resetEditor(page);
 
     showToast(t("parodyPublished"));
+
     openParody(page, newParody.id);
 }
 
@@ -962,7 +888,9 @@ function handleParodySubmit(page, event) {
 ======================================== */
 
 function updateFilterButtons(page) {
-    page.querySelectorAll(".live-filter-button").forEach((button) => {
+    const filterButtons = page.querySelectorAll(".live-filter-button");
+
+    filterButtons.forEach((button) => {
         const isActive = button.dataset.liveFilter === activeFilter;
 
         button.classList.toggle("active", isActive);
@@ -979,7 +907,9 @@ export function initLive() {
 
     if (!page) return;
 
-    if (page.dataset.liveInitialized === "true") return;
+    if (page.dataset.liveInitialized === "true") {
+        return;
+    }
 
     page.dataset.liveInitialized = "true";
 
@@ -1026,12 +956,13 @@ export function initLive() {
         });
     }
 
-    /* CARD / VIEWER ACTIONS */
+    /* CARD ACTIONS AND VIEWER ACTIONS */
     page.addEventListener("click", (event) => {
         const target = event.target;
 
         if (!(target instanceof Element)) return;
 
+        /* DELETE */
         const deleteButton = target.closest("[data-delete-parody]");
 
         if (deleteButton && page.contains(deleteButton)) {
@@ -1039,6 +970,7 @@ export function initLive() {
             return;
         }
 
+        /* EDIT */
         const editButton = target.closest("#live-viewer-edit");
 
         if (editButton && page.contains(editButton)) {
@@ -1049,9 +981,12 @@ export function initLive() {
             return;
         }
 
+        /* OPEN */
         const openButton = target.closest("[data-live-parody]");
 
-        if (!openButton || !page.contains(openButton)) return;
+        if (!openButton || !page.contains(openButton)) {
+            return;
+        }
 
         openParody(page, openButton.dataset.liveParody);
     });
@@ -1063,9 +998,7 @@ export function initLive() {
         updateViewerEditButton(page);
 
         if (editingParodyId !== null) {
-            // 편집 중인 입력 내용은 언어 전환만으로 덮어쓰지 않는다.
             updateEditorMode(page);
-            return;
         }
 
         if (currentParodyId !== null) {
@@ -1084,4 +1017,3 @@ export function initLive() {
 
     console.log("[KC LIVE] Parody archive initialized.");
 }
-```
